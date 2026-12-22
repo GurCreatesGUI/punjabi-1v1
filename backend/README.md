@@ -14,4 +14,6 @@ Saves everyone's picks to a Google Sheet you own, and allows one entry per perso
 
 **After editing the script:** use **Deploy > Manage deployments > Edit > New version**. The URL stays the same.
 
+The album and EP battles share one row, so a second battle fills in the same person's row.
+
 One entry per person means one per browser and one per name. Someone determined could use another browser with another name, but you'd see the extra row.
