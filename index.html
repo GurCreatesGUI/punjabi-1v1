@@ -70,6 +70,17 @@ input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #ff
 .fp{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px dashed var(--ln);border-radius:16px;padding:8px}.fp button{min-height:44px;padding:4px;border:1px solid #0000;font-size:20px;font-weight:400;font-synthesis:none}.fp [aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
 :root[data-font=preparatori] :is(h1,h2,.f,.logo){font-size-adjust:.47;word-spacing:-.18em}
 .fun{display:flex;gap:10px}
+/* video stretches to its own shape */
+body:has(.two.st) #toast{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}@media(min-width:760px){.side .cd{grid-template-columns:auto}.side :is(.sg,.pick,.ft){width:0;min-width:100%}}
+.box{transition:width .35s cubic-bezier(.3,1,.4,1)}@media(min-width:760px){.side.live .box:has(.yt){width:min(calc(var(--sq)*1.7778),43vw)}}
+.mypick .box{transition:none}.mypick.live .box:has(.yt){width:100%;aspect-ratio:16/9;min-height:200px}
+.two.st{display:flex;flex-direction:column}.st .side{flex:1 1 0;transition:flex-grow .4s cubic-bezier(.3,1,.4,1);padding:5px 8px}.st .side.big{flex-grow:2.1}.st .vs{display:none}.st .side+.side{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.st .big .cd{padding:0 0 4px;grid-template:"box box" auto "sg sg" auto "pick pick" auto "links not" auto/1fr auto;gap:2px 8px;overflow:hidden}
+.st .big .box{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border-radius:0;box-shadow:none;background:#0006}.st .big .box>img{object-fit:contain;position:absolute;inset:0}
+.st .big .sg{padding:0 6px}.st .big .pick{display:grid;grid-template:"b em" 1fr "s em" 1fr/1fr 116px;gap:0 12px;text-align:left;padding:0 12px;align-items:center;justify-items:start}.st .big .pick b{grid-area:b;font-size:clamp(25px,7.200vw,31px);align-self:end}.st .big .pick span{grid-area:s;align-self:start}.st .big .pick em{grid-area:em;margin:0;text-align:center}
+.st .big .lk{margin:0 0 0 6px;justify-content:flex-start}.st .big .ft .txt{padding:4px 14px}
+.st .side:not(.big) .cd{grid-template:"box pick" 1fr "box not" auto/116px 1fr;gap:0 10px}.st .side:not(.big) .box{width:116px;height:116px;align-self:center}.st .side:not(.big) :is(.sg,.lk){display:none}.st .side:not(.big) .yt{opacity:0;pointer-events:none;visibility:hidden}.st .side:not(.big) .pb{display:flex;width:48px;height:48px;right:6px;bottom:6px}.st .side:not(.big) .ft .txt{min-height:36px}.st .side:not(.big) .pick em{padding:10px;margin-top:4px}.st .side:not(.big) .pick b{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.two.st:has(.foc) .side:not(.foc)::after{opacity:.45}.two.st:has(.foc) .side:not(.foc) .cd{transform:none}.two.st .side:not(.foc) :is(.pick,.ft){opacity:1!important}
 /* start, end */
 .full{min-height:100dvh;position:relative;overflow:hidden;overflow:clip;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}.full .glass{position:relative;z-index:1;width:100%;max-width:460px;padding:26px 22px;display:grid;gap:16px;text-align:center}
 .tiles{position:absolute;inset:-6%;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-content:start;transform:rotate(-6deg) scale(1.15);filter:brightness(.82)}.tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}@media(min-width:760px){.tiles{grid-template-columns:repeat(10,1fr);gap:10px}}
@@ -88,7 +99,7 @@ summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:p
 </head>
 <body>
 <main id="app"></main><div id="toast" role="status" hidden></div>
-<script src="config.js?v=12"></script><script src="albums.js?v=12"></script><script src="art.js?v=12"></script>
+<script src="config.js?v=13"></script><script src="albums.js?v=13"></script><script src="art.js?v=13"></script>
 <script>
 {
 const API=(window.CONFIG?.api||'').trim(),PAGE=location.origin+location.pathname,LIST=ALBUMS,IT={},NM={a:'album',e:'EP'},N=k=>LIST[k].length-1;
@@ -129,7 +140,12 @@ function msg(){const a=run('a',S.sent.a?real().a:''),e=run('e',S.sent.e?real().e
 const wa=t=>`<a class="bt wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+u(msg()))}">${t}</a><button data-a="share">${navigator.share?'Send another way':'Copy the message'}</button>`;
 
 /* Sound: playback only ever happens inside Deezer's own player, laid over the cover while it plays */
-const focus=s=>$$('.side').forEach(x=>x.classList.toggle('foc',x===s));
+/* On phones the playing album opens up with a wide video, and the other shrinks to a row */
+const TALL=matchMedia('(max-width:759px) and (orientation:portrait)'),stack=()=>TALL.matches&&S.sound&&S.v==='play';
+const grow=s=>$$('.side').forEach(x=>x.classList.toggle('big',x===s));
+const shape=()=>{const t=$('.two');if(!t)return;t.classList.toggle('st',stack());if(!$('.side.big'))grow($$('.side')[0])};
+TALL.addEventListener('change',()=>shape());
+const focus=s=>{if(s)grow(s);$$('.side').forEach(x=>x.classList.toggle('foc',x===s))};
 const quiet=s=>{const p=s.yp;s.wait=null;if(p){p.want=p.on=false;if(p.q)p.q[1]=false;try{p.ready&&p.api.pauseVideo()}catch(e){}}for(const f of s.querySelectorAll('.box>iframe')){clearTimeout(f.t1);clearTimeout(f.t2);f.remove()}s.classList.remove('live','load')};
 /* Safari (every iPhone and iPad browser too) only allows sound after a tap inside Deezer's own player.
    So there both cards get a ready player, and one tap on either plays it. Elsewhere the game starts the player itself. */
@@ -145,7 +161,7 @@ const player=(i,auto)=>{songs(i);const f=document.createElement('iframe');f.titl
 const CLIP=30,YTok=()=>!!window.YT?.Player;let ytFail=false;
 {const c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=()=>ytFail=true;document.head.append(c);setTimeout(()=>{if(!YTok())ytFail=true},8000)}
 window.onYouTubeIframeAPIReady=()=>{if(S.sound&&S.v==='play')$$('.side').forEach(arm)};
-const useYT=s=>{const i=IT[s.dataset.id],b=s.querySelector('.box');return!ytFail&&!!i?.y?.some(e=>!e.x)&&b.clientWidth>=199.5&&b.clientHeight>=199.5};
+const useYT=s=>{const i=IT[s.dataset.id],b=s.querySelector('.box');return!ytFail&&!!i?.y?.some(e=>!e.x)&&(stack()||b.clientWidth>=199.5&&b.clientHeight>=199.5)};
 const step=(i,d)=>{const L=i.y,N=L.length;let n=((i.n||0)%N+N)%N;if(d)n=(n+d+N)%N;for(let k=0;k<N&&L[n].x;k++)n=(n+(d||1)+N)%N;i.n=n;return L[n]};
 const label=s=>{const i=IT[s.dataset.id],g=s.querySelector('.sg');if(!g||!i.y)return;const yt=useYT(s),e=yt&&step(i,0);g.querySelector('b').textContent=yt?e[2]:'Change song';g.querySelector('i').textContent=yt?`${i.n+1} of ${i.y.length}`:''};
 function ensure(s){const i=IT[s.dataset.id];if(s.yp||!YTok()||!useYT(s))return s.yp;const e=step(i,0),d=document.createElement('div');d.className='yt';d.innerHTML='<div></div>';s.querySelector('.box').append(d);
@@ -153,7 +169,7 @@ function ensure(s){const i=IT[s.dataset.id];if(s.yp||!YTok()||!useYT(s))return s
   p.api=new YT.Player(d.firstChild,{width:'100%',height:'100%',videoId:e[0],playerVars:{start:e[1],playsinline:1,rel:0},events:{
     onReady(){if(s.yp!==p)return;p.ready=true;p.vol=p.api.getVolume?.()||100;if(p.q){const q=p.q;p.q=null;load(p,...q)}if(TAP&&!p.want)show(s)},
     onStateChange(x){if(s.yp!==p)return;p.on=x.data===1;
-      if(p.on){if(TAP&&!p.want){p.want=p.touched=true;if(S.v==='play'){focus(s);for(const o of $$('.side'))if(o!==s){if(o.yp){o.yp.want=false;o.yp.ready&&o.yp.api.pauseVideo()}else if(o.querySelector('.box>iframe')?.on)rest(o)}}}
+      if(p.on){if(TAP)p.touched=true;if(TAP&&!p.want){p.want=p.touched=true;if(S.v==='play'){focus(s);for(const o of $$('.side'))if(o!==s){if(o.yp){o.yp.want=false;o.yp.ready&&o.yp.api.pauseVideo()}else if(o.querySelector('.box>iframe')?.on)rest(o)}}}
         if(!p.want){p.api.pauseVideo();return}p.since=Date.now();fade(p);if(s.dataset.id===p.id)show(s)}
       if(x.data===0&&p.want&&Date.now()-(p.hopped||0)>1500)hop(s,1)},
     onError(x){if(s.yp!==p)return;console.warn(`YouTube wouldn't play ${p.e[2]} (${p.e[0]}), code ${x.data}`);p.e.x=1;const i=IT[p.id];if(x.data===153)for(const e of i.y)e.x=1;
@@ -175,7 +191,7 @@ function arm(s){if(s.querySelector('.box>iframe'))return;if(useYT(s)){const p=en
 /* start the next album in this side's player while the old card is still leaving */
 const prime=(s,i)=>{const p=s.yp;if(!p||!S.sound||!i)return;quiet(s);const auto=!TAP||!!p.touched;if(auto)for(const o of $$('.side'))if(o!==s)TAP?o.yp&&(o.yp.want=false,o.yp.ready&&o.yp.api.pauseVideo()):quiet(o);load(p,i,auto)};
 /* put another album in a side without touching its player */
-function fill(s,i,ch){s.className='side';s.dataset.id=i.id;const t=document.createElement('template');t.innerHTML=side(i,ch);const n=t.content,o=s.querySelector('.cd'),m=n.querySelector('.cd');s.querySelector('.bg').replaceWith(n.querySelector('.bg'));
+function fill(s,i,ch){s.className='side';grow(s);s.dataset.id=i.id;const t=document.createElement('template');t.innerHTML=side(i,ch);const n=t.content,o=s.querySelector('.cd'),m=n.querySelector('.cd');s.querySelector('.bg').replaceWith(n.querySelector('.bg'));
   o.querySelector('.box>img').replaceWith(m.querySelector('.box>img'));o.querySelector('.pb').replaceWith(m.querySelector('.pb'));for(const c of['.sg','.pick','.ft'])o.querySelector(c).replaceWith(m.querySelector(c));label(s);void s.offsetWidth;
   if(!S.sound)return;const p=s.yp;if(!p||!i.y?.some(e=>!e.x)){start(s);return}if(p.on)show(s);else if(p.want)s.classList.add('load');else if(TAP&&p.ready)show(s)}
 const armAll=()=>{if(TAP&&S.sound&&S.v==='play')$$('.side').forEach(arm)};
@@ -204,7 +220,8 @@ let held=null,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 for(const t of['pointerdown','pointermove'])addEventListener(t,e=>{mouse=e.pointerType==='mouse'},{capture:true,passive:true});
 app.addEventListener('pointerover',e=>{const s=e.pointerType==='mouse'&&!busy&&e.target.closest('.side');if(!s||(s===held&&!e.target.closest('.box')))return;held=null;focus(s)});
 app.addEventListener('pointerleave',()=>{if(mouse)focus(null)});
-const start=(s,tapped)=>{if(TAP){armAll();if(tapped)toast('Now tap play on either cover');return}if(!mouse)focus(s);listen(s,tapped)};
+const start=(s,tapped)=>{if(TAP){if(tapped||stack())focus(s);armAll();const p=s.yp;if(!tapped||!p?.ready)return;
+  for(const o of $$('.side'))if(o!==s&&o.yp){o.yp.want=false;o.yp.ready&&o.yp.api.pauseVideo()}load(p,IT[s.dataset.id],true);show(s);setTimeout(()=>{if(p.want&&!p.on)toast('Tap play on the video')},1200);return}if(!mouse)focus(s);listen(s,tapped)};
 let hov;app.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.box');clearTimeout(hov);if(b!==ended)ended=null;if(!TAP&&b&&b!==ended&&S.sound&&!busy)hov=setTimeout(()=>b.isConnected&&listen(b.closest('[data-id]')),180)});
 const ICON={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9.500l5 5M22 9.500l-5 5"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L9 12l10 7zM5 5h2.500v14H5z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM16.500 5h2.500v14h-2.500z" fill="currentColor"/></svg>',undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-4"/></svg>',redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'};
 const sndBtn=()=>`<button class="snd" data-a="sound" aria-pressed="${S.sound}">${S.sound?ICON.on+'<span>Sound on</span>':ICON.off+'<span>Muted</span>'}</button>`;
@@ -246,7 +263,7 @@ board(){const K=['a','e'].filter(k=>S.sent[k]).sort(k=>k===S.k?-1:1),A=everyone(
   ${F.length?`<div class="card glass"><h2>Where you split</h2>${F.map(f=>`<div class="ln">${f.y.map(i=>pic(IT[i],'th','medium')).join('')}<div>${f.y.map(i=>`<b>${esc(IT[i].t)}:</b> ${f.o[i].slice(0,6).map(esc).join(', ')}${f.o[i].length>6?` and ${f.o[i].length-6} more`:''}`).join('<br>')}</div></div>`).join('')}</div>`:''}
   <div class="card glass"><h2>Play again</h2><p>Just for fun. It won’t count, and your locked picks stay as they are.</p><div class="fun">${K.map(k=>`<button data-a="fun:${k}">${k==='a'?'Albums':'EPs'}</button>`).join('')}</div>${TEST?'<button class="txt" data-a="again">Testing: save another test entry</button>':''}</div><div class="card glass"><h2>${API?'Get more people in':'Send your picks'}</h2>${wa(API?'Invite friends on WhatsApp':'Send my picks on WhatsApp')}</div>
   ${API?'':'<details><summary>A friend’s picks didn’t show up?</summary><div class="st"><label for="pl">Copy their whole message and paste it here</label><textarea id="pl" rows="3"></textarea><button data-a="paste">Add them</button></div></details>'}<p class="sm" style="text-align:center">Covers and previews come from Deezer and YouTube.</p></div></section>`}};
-function draw(top){app.innerHTML=V[S.v]();for(const s of $$('.side,.mypick'))label(s);if(S.v==='play'){meter();ahead();if(S.sound)$$('.side').forEach(arm)}if(S.v==='start')warmUp();store();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
+function draw(top){app.innerHTML=V[S.v]();if(S.v==='play')shape();for(const s of $$('.side,.mypick'))label(s);if(S.v==='play'){meter();ahead();if(S.sound)$$('.side').forEach(arm)}if(S.v==='start')warmUp();store();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
 const view=v=>{if(v==='board'||v==='start')unpr();$('#toast').hidden=true;S.v=v;draw(true)};
 function meter(){const k=S.k,r=S.ans[k].length,g=$('#pg');$('#ct').textContent=`${Math.min(r+1,N(k))}/${N(k)}`;if(g.children.length!==N(k))g.innerHTML='<i></i>'.repeat(N(k));[...g.children].forEach((e,n)=>{e.style.transitionDelay=e.classList.contains('d')&&n>=r?(g.children.length-n)*25+'ms':'0ms';e.classList.toggle('d',n<r)});for(const b of $$('.un,.re'))b.disabled=!r}
 const ahead=()=>{const r=S.ans[S.k].length;warm(LIST[S.k][r+2]);warm(LIST[S.k][r+3])};
@@ -270,9 +287,9 @@ async function lock(){if(busy)return;const first=!S.done;if(first){S.n=$('#nm').
 
 const DO={
 font(k){setFont(k);for(const b of $$('.fp button'))b.setAttribute('aria-pressed',b.dataset.a==='font:'+k)},
-begin(k){if(S.sent[k])return view('board');S.k=k;if(over(k))return view('end');view('play');if(S.sound){start($$('.side')[0]);if(TAP)toast('Tap play on either cover to hear it')}},
-sound(_,b){S.sound=!S.sound;if(!S.sound){$$('.side').forEach(quiet);focus(null)}else if(S.v==='play')start($$('.side').find(()=>1));b.outerHTML=sndBtn();store()},
-hop(d,b){const s=b.closest('[data-id]');if(busy)return;if(!S.sound){S.sound=true;const n=$('.snd');if(n)n.outerHTML=sndBtn();store()}if(!mouse&&s.matches('.side'))focus(s);hop(s,+d)},
+begin(k){if(S.sent[k])return view('board');S.k=k;if(over(k))return view('end');view('play');if(S.sound){start($$('.side')[0]);if(TAP)toast('Tap play on the video to hear it')}},
+sound(_,b){S.sound=!S.sound;shape();if(!S.sound){$$('.side').forEach(quiet);focus(null)}else if(S.v==='play')start($$('.side').find(()=>1));b.outerHTML=sndBtn();store()},
+hop(d,b){const s=b.closest('[data-id]');if(busy)return;if(!S.sound){S.sound=true;shape();const n=$('.snd');if(n)n.outerHTML=sndBtn();store()}if(!mouse&&s.matches('.side'))focus(s);hop(s,+d)},
 undo(_,b){const k=S.k,s=S.ans[k];if(busy||!s||locked(k))return;busy=true;clearTimeout(hov);const was=s.slice(0,-1),r=was.length,c=r?run(k,was).c:LIST[k][0],x=LIST[k][r+1],at=seat(was),pair=at?[x,c]:[c,x];
   const done=t=>{busy=false;held=null;if(S.sound)start(t);store()};b.classList.add('spin');navigator.vibrate?.(12);
   if(S.v!=='play'){S.ans[k]=was;setTimeout(()=>{view('play');const L=$$('.side');L.forEach(e=>e.classList.add('back-l'));done(L[1-at])},260);return}
@@ -281,10 +298,10 @@ undo(_,b){const k=S.k,s=S.ans[k];if(busy||!s||locked(k))return;busy=true;clearTi
     const ch=stay.dataset.id===x.id;stay.querySelector('.pick').dataset.a=ch?'pick:1':'pick:0';stay.querySelector('.txt').dataset.a=ch?'pick:2':'pick:3';b.classList.remove('spin');meter();ahead();busy=false;held=null;store()},280)},
 /* asks for a second tap, so nobody loses their picks by accident */
 again0(_,b){const k=S.k;if(busy||!S.ans[k]||locked(k))return;const t=b.querySelector('span');if(!b.classList.contains('sure')){b.classList.add('sure');t.textContent='Tap again to clear';b.setAttribute('aria-label','Tap again to clear your picks');if(getComputedStyle(t).display==='none')toast('Tap again to clear your picks and start over');b.t=setTimeout(()=>{b.classList.remove('sure');t.textContent='Start over';b.setAttribute('aria-label','Start over')},3000);return}
-  clearTimeout(b.t);busy=true;clearTimeout(hov);b.classList.add('spin');$('#toast').hidden=true;navigator.vibrate?.([12,40,12]);const L=$$('.side');focus(null);L.forEach(quiet);L.forEach(e=>{e.className='side sweep'});S.ans[k]='';if(S.v==='play')meter();else $('.full .glass')?.animate?.([{},{opacity:0,transform:'translateY(-40px) scale(.96)'}],{duration:260,fill:'forwards'});
+  clearTimeout(b.t);busy=true;clearTimeout(hov);b.classList.add('spin');$('#toast').hidden=true;navigator.vibrate?.([12,40,12]);const L=$$('.side');focus(null);L.forEach(quiet);L.forEach(e=>{e.className='side sweep'+(e.matches('.big')?' big':'')});S.ans[k]='';if(S.v==='play')meter();else $('.full .glass')?.animate?.([{},{opacity:0,transform:'translateY(-40px) scale(.96)'}],{duration:260,fill:'forwards'});
   setTimeout(()=>{busy=false;held=null;for(const i of LIST[k])i.n=0;view('play');const L=$$('.side');L.forEach(e=>e.classList.add('deal'));if(S.sound)start(L[0])},L.length?500:280)},
 back(){view(S.done?'board':'start')},save(){lock()},
-listen(_,b){const s=b.closest('[data-id]');if(!S.sound){S.sound=true;const n=$('.snd');if(n)n.outerHTML=sndBtn()}if(s.matches('.mypick')){TAP?(arm(s),toast('Tap play once more')):listen(s,true);return}start(s,true)},
+listen(_,b){const s=b.closest('[data-id]');if(!S.sound){S.sound=true;shape();const n=$('.snd');if(n)n.outerHTML=sndBtn()}if(s.matches('.mypick')){TAP?(arm(s),toast('Tap play once more')):listen(s,true);return}start(s,true)},
 pick(d,b){if(busy)return;busy=true;clearTimeout(hov);const k=S.k,sides=$$('.side'),me=sides.indexOf(b.closest('.side')),chal=sides.findIndex(s=>s.querySelector('[data-a="pick:1"]'));
   const stay=d==='0'||d==='2'?1-chal:chal,go=sides[1-stay];if(d<'2')sides[me].classList.add('won');go.classList.add('out');quiet(go);prime(go,LIST[k][S.ans[k].length+2]);navigator.vibrate?.(12);
   setTimeout(()=>{S.ans[k]+=d;busy=false;if(over(k)){view('end');party();return};
