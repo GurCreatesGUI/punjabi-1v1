@@ -2,6 +2,7 @@
    It answers to the few YouTube player calls the game uses, so index.html treats both players the same. config.js picks which one runs. */
 (() => {
 if (window.CONFIG?.player === 'youtube') return;
+const GAP = 450;  // a short breath before each new song, in milliseconds
 const ALT = { puttjamtelao: 'puttjamtelau', louisv: 'louiev' };  // spelled differently on Apple Music
 const name = s => s.toLowerCase().replace(/\(.*?\)|\[.*?\]|feat\..*$/g, '').normalize('NFKD').replace(/[^a-z0-9]/g, '');
 const all = ALBUMS.a.concat(ALBUMS.e), url = {}, wait = {};
@@ -32,9 +33,15 @@ for (const t of ['touchend', 'click', 'keydown']) document.addEventListener(t, (
   for (const a of els) if (!a.dataset.k) { a.src = HUSH; a.play().catch(() => { tapped = false }) }
 }, true);
 
-window.Preview = class {
+let master = 1; try { const v = +localStorage.getItem('pvol'); if (localStorage.getItem('pvol') !== null && v >= 0 && v <= 1) master = v } catch (e) {}
+window.Preview = class Preview {
+  /* Safari on iPhone always answers 1 */
+  static canVolume = (() => { const a = new Audio(); a.volume = .5; return a.volume === .5 })();
+  static all = [];
+  static get volume() { return master }
+  static setMaster(v) { master = v; try { localStorage.setItem('pvol', v) } catch (e) {} for (const p of Preview.all) p.setVolume(p.v) }
   constructor(el, o) {
-    const a = this.a = pool.shift() || make(); this.ev = o.events; this.st = -1; this.n = 0; el.remove();
+    const a = this.a = pool.shift() || make(); this.ev = o.events; this.st = -1; this.n = 0; this.v = 100; el.remove(); Preview.all.push(this);
     const mine = () => this.k && a.dataset.k === this.k;
     a.addEventListener('playing', () => mine() && this.say(1));
     a.addEventListener('pause', () => mine() && !a.ended && this.st === 1 && this.say(2));
@@ -47,11 +54,11 @@ window.Preview = class {
   side() { const id = this.k?.split('/')[0]; return id && document.querySelector(`[data-id="${id}"].live`) }
   say(d) { this.st = d; this.side()?.classList.toggle('held', d === 2); this.ev.onStateChange({ data: d }) }
   async go(k, play) {
-    const n = ++this.n, a = this.a; this.k = k; this.st = -1; if (!a.paused) a.pause();
+    const n = ++this.n, a = this.a, t = Date.now(); clearTimeout(this.gap); this.k = k; this.st = -1; if (!a.paused) a.pause();
     const u = url[k] || await find(k); if (n !== this.n) return;
     if (!u) { this.ev.onError({ data: 100 }); return }
     if (a.dataset.k !== k || a.error) { a.dataset.k = k; a.src = u } else a.currentTime = 0;
-    if (play) this.run();
+    if (play) this.gap = setTimeout(() => this.run(), Math.max(0, GAP - (Date.now() - t)));
   }
   run() {
     const n = this.n;
@@ -59,11 +66,12 @@ window.Preview = class {
   }
   loadVideoById(q) { this.go(q.videoId, true) }
   cueVideoById(q) { this.go(q.videoId, false) }
-  playVideo() { this.run() }
-  pauseVideo() { this.a.pause() }
+  playVideo() { clearTimeout(this.gap); this.run() }
+  pauseVideo() { clearTimeout(this.gap); this.a.pause() }
   getCurrentTime() { return this.a.currentTime }
   getPlayerState() { return this.st }
-  getVolume() { return 100 }
-  setVolume(v) { this.a.volume = Math.max(0, Math.min(1, v / 100)) }
+  getVolume() { return this.v }
+  /* squared, because ears hear volume that way */
+  setVolume(v) { this.v = v; this.a.volume = Math.max(0, Math.min(1, v / 100 * master * master)) }
 };
 })();

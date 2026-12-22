@@ -14,7 +14,7 @@ A personal, non-commercial project. Not affiliated with Apple, Deezer, YouTube o
 
 ## Testing, then going live
 
-1. While `testing: true` in `config.js`, every saved row shows **TEST** in the Album and Device columns, and the start screen has a font switcher.
+1. While `testing: true` in `config.js`, every saved row shows **TEST** in the Album and Device columns.
 2. When testing is done, delete all the TEST rows in the Sheet.
 3. Set `testing: false` and push. Every browser gets a fresh go, and the one-go rule applies.
 
@@ -22,7 +22,7 @@ The icons in `icons/` come from [Simple Icons](https://simpleicons.org) (CC0). T
 
 After changing `config.js` or `albums.js`, raise the `?v=` number on the script tags in `index.html`, so browsers do not use an old saved copy.
 
-Fonts: Instrument Serif, Gloock, Gilda Display, Archivo and Anek Gurmukhi are open source and published here. Bethany Elingston, Preparatori and Amarieta are demos the makers offer for personal use, so they stay in `fonts/local/` on your computer (ignored by git) until you have a web licence.
+Fonts: Gilda Display (logo), Instrument Serif, Instrument Sans and Anek Gurmukhi (Punjabi text) are open source and published here.
 
 ## Trying it on your computer
 
