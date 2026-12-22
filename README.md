@@ -1,10 +1,10 @@
 # Takkar (ਟੱਕਰ)
 
-[![Takkar: which Punjabi album wins?](og.png)](https://gurcreatesgui.github.io/punjabi-1v1/)
+[![Takkar: which Punjabi album wins?](og.png)](https://takkar.online/)
 
 A quick game for picking the best Punjabi album of 2026. You get two albums at a time. Listen, pick the better one, and the winner stays on for the next round. *Takkar* is Punjabi for a clash.
 
-**[Play Takkar](https://gurcreatesgui.github.io/punjabi-1v1/)**
+**[Play Takkar](https://takkar.online/)**
 
 ## How it works
 
@@ -16,7 +16,7 @@ A quick game for picking the best Punjabi album of 2026. You get two albums at a
 
 ## Under the hood
 
-Plain HTML, CSS and JavaScript, with no framework and no build step. It's hosted on GitHub Pages, and picks are saved to a Google Sheet through a small Apps Script.
+Plain HTML, CSS and JavaScript, with no framework and no build step. It's hosted on GitHub Pages at [takkar.online](https://takkar.online/), and picks are saved to a Google Sheet through a small Apps Script.
 
 | File | What it does |
 |---|---|
