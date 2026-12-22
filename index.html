@@ -12,48 +12,63 @@
 <meta property="og:url" content="https://gurcreatesgui.github.io/punjabi-1v1/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://widget.deezer.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mukta+Mahee:wght@400;600;800&display=swap">
+<link rel="preconnect" href="https://api.deezer.com"><link rel="preconnect" href="https://widget.deezer.com"><link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:dark;--l:#c9233a;--r:#1546c4;--dk:#0b1236;--sun:#ffd21f;--sq:min(52vw,calc((100dvh - 190px)/2 - 28px))}
+@font-face{font-family:Anek;src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;ascent-override:100%;descent-override:30%;line-gap-override:0%;font-display:swap}
+@font-face{font-family:Anek;src:url(fonts/anek-gurmukhi.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;ascent-override:100%;descent-override:30%;line-gap-override:0%;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839}
+:root{color-scheme:dark;--dk:#0a0d22;--sun:#ffd21f;--gl:#ffffff24;--ln:#ffffff59;--sq:min(46vw,calc((100dvh - 210px)/2 - 34px))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--dk);color:#fff;font:18px/1.4 "Mukta Mahee",system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
-h1,h2,h3,.f{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:clamp(32px,8vw,50px)}h2{font-size:25px}h1:focus{outline:0}p{margin:0}
-button,input,textarea,.bt{font:inherit;color:inherit}button,.bt{min-height:52px;padding:10px 20px;border:2px solid #fff;border-radius:14px;background:none;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;width:100%}
-.go{background:var(--sun);border-color:var(--sun);color:var(--dk)}.wa{background:#1b8f49;border-color:#1b8f49;font-size:20px;min-height:62px}
+body{margin:0;background:var(--dk);color:#fff;font:500 17px/1.4 Anek,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
+h1,h2,h3,.f{font-weight:800;font-stretch:80%;line-height:.96;letter-spacing:-.012em;margin:0;text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(46px,13vw,72px)}h2{font-size:32px}h1:focus{outline:0}p{margin:0}
+button,input,textarea,.bt{font:inherit;color:inherit}button,.bt{min-height:52px;padding:10px 20px;border:2px solid #fff;border-radius:16px;background:none;font-weight:700;font-stretch:105%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;width:100%}button:disabled{opacity:.5}button>svg{width:26px;height:26px;flex:none}
+.go{background:var(--sun);border-color:var(--sun);color:var(--dk);font-size:20px;min-height:62px}.wa{background:#1b8f49;border-color:#1b8f49;font-size:20px;min-height:62px}
 .txt{border:0;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px}
-input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #fff;border-radius:14px;background:var(--dk)}a{color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #fff;border-radius:16px;background:#0008}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.glass{background:var(--gl);border:1px solid var(--ln);border-radius:24px;box-shadow:0 12px 40px #0006,inset 0 1px 0 #fff6;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.bg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(26px) saturate(1.5) brightness(.62);z-index:0;pointer-events:none}
 /* game */
 .play{min-height:100dvh;display:grid;grid-template-rows:auto 1fr;padding-top:env(safe-area-inset-top)}
-.bar{padding:10px 16px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.bar h1{font-size:22px}.pg{grid-column:1/-1;display:flex;gap:4px}.pg i{flex:1;height:6px;border-radius:3px;background:#fff3}.pg .d{background:var(--sun)}
+.bar{padding:8px 8px 10px 16px;display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;align-items:center}.bar h1{font-size:27px}.pg{grid-column:1/-1;display:flex;gap:4px;padding-right:8px}.pg i{flex:1;height:6px;border-radius:3px;background:#fff3}.pg .d{background:var(--sun)}
+.snd{width:auto;min-height:44px;padding:4px 14px;font-size:15px;border-width:1px;border-radius:22px}.snd>svg{width:22px;height:22px}@media(max-width:480px){.snd{width:46px;height:46px;padding:0;border-radius:50%}.snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .two{display:grid;grid-template-rows:1fr 1fr;position:relative}
-.side{background:var(--l);display:grid;grid-template-columns:var(--sq) 1fr;gap:0 12px;align-content:center;align-items:stretch;padding:12px 14px}.side+.side{background:var(--r);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-.box{width:var(--sq);height:var(--sq);border-radius:14px;background:#0004;overflow:hidden;position:relative}.box iframe{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .25s}.box iframe.on{opacity:1}.box svg{width:100%;height:100%;display:block}
-.pick{flex-direction:column;gap:6px;border:0;background:#0003;padding:12px 8px;height:100%}.pick b{font-size:clamp(19px,5.4vw,24px)}.pick span{font-weight:600;font-size:15px;line-height:1.2}.pick em{font-style:normal;background:var(--sun);color:var(--dk);border-radius:10px;padding:10px 14px;margin-top:6px;width:100%}.pick:active{background:#0006}
-.side .txt{grid-column:1/-1;width:auto;justify-self:end}
-.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--sun);color:var(--dk);display:grid;place-items:center;font:400 21px/1 "Lilita One",Impact,sans-serif;pointer-events:none}
-.out{opacity:.25}.won .pick{background:var(--sun);color:var(--dk)}.in .pick,.in .box{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateX(30px)}}
-@media(min-width:760px){:root{--sq:min(38vw,400px,calc(100dvh - 330px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.side{grid-template-columns:var(--sq);justify-content:center;gap:12px}.pick{height:auto}.side .txt{justify-self:center}.vs{width:70px;height:70px;font-size:28px}.bar{padding:14px 32px}.bar h1{font-size:28px}}
-@media(max-height:480px) and (orientation:landscape){:root{--sq:min(24vw,calc(100dvh - 130px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.side{grid-template-columns:var(--sq) 1fr;padding:8px 14px}.pick em{padding:6px}}
+.side{position:relative;overflow:hidden;display:grid;place-items:center;padding:10px 12px}.side+.side{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.cd{position:relative;z-index:1;width:100%;padding:12px;display:grid;grid-template-columns:var(--sq) 1fr;gap:4px 12px}
+.box{width:var(--sq);height:var(--sq);border-radius:16px;overflow:hidden;position:relative;background:#0005;box-shadow:0 6px 20px #0007;grid-row:1/3}
+.box img{width:100%;height:100%;object-fit:cover;display:block}.box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .3s}.live iframe{opacity:1;pointer-events:auto}
+.pb{position:absolute;right:10px;bottom:10px;width:52px;height:52px;padding:0;border-radius:50%;background:#000a;border:2px solid #fff}.pb>svg{width:22px;height:22px}.live .pb,.load .pb{display:none}
+.eq{position:absolute;inset:0;display:none;place-items:center;background:#0007}.load .eq{display:grid}.eq span{display:flex;gap:6px;align-items:end;height:44px}.eq i{width:8px;height:100%;border-radius:4px;background:var(--sun);transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.5s}.eq i:nth-child(3){animation-delay:-.2s}.eq i:nth-child(4){animation-delay:-.65s}@keyframes eq{from{transform:scaleY(.2)}}
+.pick{flex-direction:column;gap:5px;border:0;padding:4px 0 0;height:100%;text-shadow:0 1px 6px #0009}.pick b{font-size:clamp(27px,8vw,36px)}.pick span{font-weight:500;font-size:15px;line-height:1.2;opacity:.92}.pick em{font-style:normal;font-weight:800;font-size:18px;background:var(--sun);color:var(--dk);border-radius:12px;padding:12px;margin-top:6px;width:100%;text-shadow:none}
+.vs{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--sun);color:var(--dk);display:grid;place-items:center;font-weight:800;font-stretch:80%;font-size:26px;line-height:1;pointer-events:none;box-shadow:0 4px 16px #0008}
+.out .cd{opacity:.2}.won .cd{box-shadow:0 0 0 4px var(--sun),0 12px 40px #0006}.in .cd{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateX(40px)}}
+@media(min-width:760px){:root{--sq:min(38vw,400px,calc(100dvh - 370px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.cd{width:auto;padding:18px;grid-template-columns:var(--sq);gap:10px}.box{grid-row:auto}.pick{height:auto}.pick b{font-size:42px}.pick span{font-size:17px}.vs{width:70px;height:70px;font-size:34px}.bar{padding:12px 24px 14px 32px}.bar h1{font-size:38px}}
+@media(max-height:480px) and (orientation:landscape){:root{--sq:min(22vw,calc(100dvh - 130px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.cd{width:100%;grid-template-columns:var(--sq) 1fr;padding:8px}.box{grid-row:1/3}.pick b{font-size:22px}.pick em{padding:6px}}
+/* start, half time */
+.full{min-height:100dvh;position:relative;overflow:hidden;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}.full .glass{position:relative;z-index:1;width:100%;max-width:460px;padding:26px 22px;display:grid;gap:16px;text-align:center}
+.tiles{position:absolute;inset:-6%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transform:rotate(-6deg) scale(1.15);filter:brightness(.6)}.tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}@media(min-width:760px){.tiles{grid-template-columns:repeat(7,1fr)}}
+.ld{height:8px;border-radius:4px;background:#fff4;overflow:hidden}.ld i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.champ{width:min(62vw,240px,34dvh);aspect-ratio:1;border-radius:20px;object-fit:cover;margin:auto;box-shadow:0 10px 30px #0009;display:block}
+.pop{font-size:27px;font-weight:800;font-stretch:90%;min-height:78px;animation:pop 1.3s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.045);box-shadow:0 0 0 10px #ffd21f40}}
+.cf{position:absolute;top:-20px;width:12px;height:12px;border-radius:3px;z-index:2;pointer-events:none;animation:fall 2.8s ease-in forwards}@keyframes fall{to{top:112%;transform:rotate(520deg)}}
 /* after */
-.w{max-width:600px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));display:grid;gap:18px}.w>*{width:100%}
-.champ{background:var(--r);border-radius:18px;padding:16px;display:grid;gap:12px}.champ.e{background:var(--l)}.champ .box{--sq:min(100%,420px);width:100%;height:auto;aspect-ratio:1}
-.card{background:#1a2356;border-radius:18px;padding:16px;display:grid;gap:14px}.rk{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}.rk p{font-size:15px}.mt{height:10px;border-radius:4px;background:#fff3;margin-top:6px}.mt i{display:block;height:100%;border-radius:4px;background:var(--sun)}
-.ln{border-top:1px solid #fff3;padding-top:12px;line-height:1.3}summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.st{display:grid;gap:10px}
-#toast{position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:var(--dk);font-weight:800;padding:12px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);z-index:9;pointer-events:none}#toast[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.w{max-width:600px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px 24px;display:grid;gap:18px;position:relative;z-index:1}.w>*{width:100%}.back{position:relative;overflow:hidden;min-height:100dvh}.back>.bg{position:fixed;inset:-12%}
+.card{padding:18px;display:grid;gap:14px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duo img,.th{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}.duo p{line-height:1.2;margin-top:8px}
+.rk{display:grid;grid-template-columns:24px 58px 1fr;gap:12px;align-items:center}.rk p{font-size:15px;opacity:.9}.rk div>b,.ln b{font-weight:700;font-size:18px;line-height:1.15}.mt{height:10px;border-radius:4px;background:#fff3;margin-top:6px}.mt i{display:block;height:100%;border-radius:4px;background:var(--sun)}
+.ln{display:grid;grid-template-columns:58px 58px 1fr;gap:10px;align-items:center;border-top:1px solid #fff4;padding-top:12px;line-height:1.3;font-size:16px}
+summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.st{display:grid;gap:10px}.sm{font-size:15px}
+#toast{position:fixed;left:50%;top:calc(82px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:var(--dk);font-weight:800;padding:12px 18px;border-radius:14px;width:max-content;max-width:calc(100vw - 32px);z-index:9;pointer-events:none}#toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.cf{display:none}}
 </style>
 </head>
 <body>
 <main id="app"></main><div id="toast" role="status" hidden></div>
-<script src="albums.js"></script><script src="art.js"></script>
+<script src="config.js"></script><script src="albums.js"></script><script src="art.js"></script>
 <script>
 {
-const PAGE=location.origin+location.pathname,LIST=ALBUMS,IT={},NM={a:'album',e:'EP'},N=k=>LIST[k].length-1;
+const API=(window.CONFIG?.api||'').trim(),PAGE=location.origin+location.pathname,LIST=ALBUMS,IT={},NM={a:'album',e:'EP'},N=k=>LIST[k].length-1;
 for(const k in LIST)for(const i of LIST[k])IT[i.id]=i;
-const $=s=>document.querySelector(s),app=$('#app'),u=encodeURIComponent,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='punjabi1v1',fresh=()=>({v:'play',k:'a',ans:{a:'',e:''},flip:0,n:'',P:[],draw:false});
-let S=fresh(),busy=false,tt,seen='';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app'),u=encodeURIComponent,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='punjabi1v1',uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),fresh=()=>({v:'start',k:'a',ans:{a:'',e:''},flip:0,n:'',P:[],sound:true,done:false,id:uid()});
+let S=fresh(),busy=false,tt,seen='',remote=null,failed=false;
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* One digit a round: 0 champion stays, 1 challenger wins, 2 challenger not heard, 3 champion not heard */
@@ -63,70 +78,100 @@ function run(k,s){const L=LIST[k];let c=0;const win={},duel=[];
   return{c:L[c],win,duel,any:duel.length>0}}
 const over=k=>S.ans[k].length>=N(k);
 
-/* Everyone's answers travel in the link */
+/* Covers. Add  img: 'covers/name.jpg'  to an entry in albums.js to use your own file. */
+const drawn=i=>'data:image/svg+xml,'+u(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${ART[i.id]()}</svg>`);
+const cover=(i,size='big')=>i.img||(i.dz?`https://api.deezer.com/album/${i.dz}/image?size=${size}`:drawn(i));
+const pic=(i,cls='',size='big')=>`<img class="${cls}" src="${esc(cover(i,size))}" alt="${cls==='bg'?'':esc(i.t+' cover')}" data-i="${i.id}" draggable="false">`;
+document.addEventListener('error',e=>{const m=e.target;if(m.tagName==='IMG'&&m.dataset.i&&!m.dataset.f){m.dataset.f=1;m.src=drawn(IT[m.dataset.i])}},true);
+const warm=i=>i&&new Promise(r=>{const m=new Image;m.onload=m.onerror=r;m.src=cover(i)});
+
+/* Without a scoreboard URL, answers travel in the link */
 const hex=s=>Array.from(new TextEncoder().encode(s),b=>b.toString(16).padStart(2,'0')).join(''),unhex=h=>new TextDecoder().decode(Uint8Array.from(h.match(/../g)||[],b=>parseInt(b,16)));
-const all=()=>[...(S.n&&over('a')?[{n:S.n,a:S.ans.a,e:S.ans.e}]:[]),...S.P];
-const link=()=>{const A=all();return A.length?PAGE+'#r-'+A.slice(0,15).map(p=>[hex(p.n),p.a||'x',p.e||'x'].join('-')).join('--'):PAGE};
+const mine=()=>({n:S.n,a:S.ans.a,e:S.ans.e}),everyone=()=>API?remote||(S.done?[mine()]:[]):[...(S.done?[mine()]:[]),...S.P];
+const link=()=>{const A=API?[]:everyone();return A.length?PAGE+'#r-'+A.slice(0,15).map(p=>[hex(p.n),p.a||'x',p.e||'x'].join('-')).join('--'):PAGE};
 function take(t){const m=String(t).match(/r-([0-9a-f]+-[0-3x]+-[0-3x]+(?:--[0-9a-f]+-[0-3x]+-[0-3x]+)*)/);if(!m)return 0;let c=0;
-  for(const e of m[1].split('--').slice(0,30))try{const[h,a,b]=e.split('-'),n=unhex(h).trim().slice(0,20);if(!n||(n===S.n&&over('a')))continue;
+  for(const e of m[1].split('--').slice(0,30))try{const[h,a,b]=e.split('-'),n=unhex(h).trim().slice(0,20);if(!n||(n===S.n&&S.done))continue;
     const q={n,a:a==='x'?'':a.slice(0,N('a')),e:b==='x'?'':b.slice(0,N('e'))},i=S.P.findIndex(p=>p.n===n);i<0?S.P.push(q):S.P[i]=q;c++}catch(x){}
   return c}
-function msg(){const a=run('a',S.ans.a),e=run('e',S.ans.e);if(!over('a')||!a.any)return`Which Punjabi album is better? Tap and pick:\n${link()}`;
-  return`My Punjabi album of 2026: ${a.c.t} by ${a.c.a}.${e.any?` Best EP: ${e.c.t}.`:''}\nWhat’s yours? Tap and pick:\n${link()}`}
+function msg(){const a=run('a',S.ans.a),e=run('e',S.ans.e);return S.done&&a.any?`My Punjabi album of 2026: ${a.c.t} by ${a.c.a}.${e.any?` Best EP: ${e.c.t}.`:''}\nWhat’s yours? Tap and pick:\n${link()}`:`Which Punjabi album is better? Tap and pick:\n${link()}`}
+const wa=t=>`<a class="bt wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+u(msg()))}">${t}</a><button data-a="share">${navigator.share?'Send another way':'Copy the message'}</button>`;
 
-/* Covers: Deezer's own player with its track list off. Drawings are the backup. */
-const frame=i=>i.dz&&!S.draw?`<iframe title="${esc(i.t)} cover and preview, from Deezer" src="https://widget.deezer.com/widget/dark/album/${i.dz}?tracklist=false" allow="encrypted-media; clipboard-write" onload="this.classList.add('on')"></iframe>`:`<svg viewBox="0 0 100 100" role="img" aria-label="Drawing for ${esc(i.t)}">${ART[i.id]()}</svg>`;
-const side=(i,ch)=>`<div class="box">${frame(i)}</div><button class="pick" data-a="pick:${ch?1:0}"><b class="f">${esc(i.t)}</b><span>${esc(i.a)}</span><em>Pick</em></button><button class="txt" data-a="pick:${ch?2:3}" aria-label="Haven’t heard ${esc(i.t)}">Haven’t heard it</button>`;
+/* Sound: playback only ever happens inside Deezer's own player, laid over the cover while it plays */
+const quiet=s=>{s.querySelector('iframe')?.remove();s.classList.remove('live','load')};
+function listen(s){const i=IT[s.dataset.id];if(!i?.dz||s.querySelector('iframe'))return;$$('.side').forEach(quiet);const f=document.createElement('iframe');
+  f.title=`${i.t} preview, from Deezer`;f.allow='autoplay; encrypted-media; clipboard-write';f.src=`https://widget.deezer.com/widget/dark/album/${i.dz}?tracklist=false&autoplay=1`;
+  s.querySelector('.box').append(f);s.classList.add('load');setTimeout(()=>f.isConnected&&show(s),3500)}
+const show=s=>{s.classList.remove('load');s.classList.add('live')};
+addEventListener('message',e=>{if(e.origin!=='https://widget.deezer.com'||e.data?.action!=='play')return;const s=$$('.side').find(s=>s.querySelector('iframe')?.contentWindow===e.source);if(s)show(s)});
+let hov;app.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.box');clearTimeout(hov);if(b&&S.sound&&!busy)hov=setTimeout(()=>b.isConnected&&listen(b.closest('.side')),180)});
+const ICON={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9.500l5 5M22 9.500l-5 5"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'};
+const sndBtn=()=>`<button class="snd" data-a="sound" aria-pressed="${S.sound}">${S.sound?ICON.on+'<span>Sound on</span>':ICON.off+'<span>Muted</span>'}</button>`;
+
+const side=(i,ch)=>`${pic(i,'bg','medium')}<div class="cd glass"><div class="box">${pic(i)}${i.dz?`<button class="pb" data-a="listen" aria-label="Play a preview of ${esc(i.t)}">${ICON.play}</button>`:''}<div class="eq" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div></div><button class="pick" data-a="pick:${ch?1:0}"><b class="f">${esc(i.t)}</b><span>${esc(i.a)}</span><em>Pick</em></button><button class="txt" data-a="pick:${ch?2:3}" aria-label="Haven’t heard ${esc(i.t)}">Haven’t heard it</button></div>`;
+const confetti=()=>Array.from({length:28},(_,i)=>`<i class="cf" style="left:${i*37%100}%;background:${['#ffd21f','#ff4b6e','#35d0b5','#fff','#5a8cff'][i%5]};animation-delay:${i%9*.16}s"></i>`).join('');
+const duo=()=>{const c=k=>{const r=run(k,S.ans[k]);return r.any?`<div>${pic(r.c)}<p class="sm">Your ${NM[k]} of the year<br><b class="f" style="font-size:27px">${esc(r.c.t)}</b></p></div>`:''};return`<div class="duo">${c('a')}${c('e')}</div>`};
 
 const V={
+start(){const A=[...LIST.a,...LIST.e],n=S.P.length;return`<section class="full"><div class="tiles" aria-hidden="true">${[...A,...A].slice(0,42).map(i=>pic(i,'','medium')).join('')}</div><div class="glass"><h1 tabindex="-1">Which Punjabi album is better?</h1><p>${!API&&n?`${esc(S.P[0].n)}${n>1?` and ${n-1} more`:''} played. Your turn. `:''}Two at a time. Pick the better one and it stays on for the next.</p><div class="ld" id="ld" role="progressbar" aria-label="Loading covers"><i></i></div><button class="go" data-a="begin:1" disabled>${ICON.on}Play with sound</button><button data-a="begin:0" disabled>Play on mute</button><p class="sm">You get one go. Everyone who plays can see your name and picks.</p></div></section>`},
 play(){const k=S.k,s=S.ans[k],r=s.length,c=r?run(k,s).c:LIST[k][0],x=LIST[k][r+1],p=S.flip?[x,c]:[c,x];
-  return`<section class="play"><div class="bar"><h1 tabindex="-1">Which ${NM[k]} is better?</h1><b id="ct"></b><div class="pg" id="pg" aria-hidden="true"></div></div><div class="two">${p.map(i=>`<div class="side">${side(i,i===x)}</div>`).join('')}<div class="vs" aria-hidden="true">VS</div></div></section>`},
-end(){const a=run('a',S.ans.a),e=run('e',S.ans.e),b=(r,k)=>`<div class="champ ${k}"><p><b>Your ${NM[k]} of the year</b></p><div class="box">${frame(r.c)}</div><div><h1 ${k==='a'?'tabindex="-1"':''}>${esc(r.c.t)}</h1><p>${esc(r.c.a)}</p></div></div>`;
-  return`<section class="w">${a.any?b(a,'a'):'<h1 tabindex="-1">You hadn’t heard any of them</h1>'}
-  <div class="card"><label for="nm"><b>Your name</b></label><input id="nm" maxlength="20" autocomplete="given-name" enterkeyhint="done" value="${esc(S.n)}"><a class="bt wa" id="wa" target="_blank" rel="noopener" data-a="send">Send my picks on WhatsApp</a><button data-a="share">${navigator.share?'Send another way':'Copy my picks'}</button></div>
-  ${over('e')?(e.any?b(e,'e'):''):`<button class="go" data-a="eps">Now the EPs, ${N('e')} quick ones</button>`}
-  <button data-a="board">See everyone’s picks</button><button class="txt" data-a="again">Play again</button></section>`},
-board(){const A=all(),done=over('a'),tab=k=>{const Q=A.map(p=>run(k,p[k]||'')).filter(r=>r.any);if(!Q.length)return'';const t={};
+  return`<section class="play"><div class="bar"><h1 tabindex="-1">Which ${NM[k]} is better?</h1><b id="ct"></b>${sndBtn()}<div class="pg" id="pg" aria-hidden="true"></div></div><div class="two">${p.map(i=>`<div class="side" data-id="${i.id}">${side(i,i===x)}</div>`).join('')}<div class="vs" aria-hidden="true">VS</div></div></section>`},
+half(){const r=run('a',S.ans.a);return`<section class="full">${pic(r.any?r.c:LIST.e[0],'bg')}${confetti()}<div class="glass">${r.any?`<p><b>Your album of the year</b></p>${pic(r.c,'champ')}<h1 tabindex="-1">${esc(r.c.t)}</h1>`:'<h1 tabindex="-1">Albums done</h1>'}<button class="go pop" data-a="eps">Round 2: the EPs</button><p>${N('e')} quick picks and you’re done.</p><button class="txt" data-a="skipeps">Skip the EPs</button></div></section>`},
+end(){const r=run('a',S.ans.a);return`<section class="back">${pic(r.any?r.c:LIST.a[0],'bg')}<div class="w"><h1 tabindex="-1">Lock it in</h1><div class="card glass">${duo()}</div><form class="card glass" data-f="lock"><label for="nm"><b>Your name</b></label><input id="nm" maxlength="20" autocomplete="given-name" enterkeyhint="go" value="${esc(S.n)}"><button class="go" id="lk">Lock in my picks</button><p class="sm">You can’t change them after this. Then you’ll see what everyone else picked.</p></form>${over('e')?'':'<button data-a="eps">Wait, do the EPs too</button>'}</div></section>`},
+board(){const A=everyone(),a0=run('a',S.ans.a),tab=k=>{const Q=A.map(p=>run(k,p[k]||'')).filter(r=>r.any);if(!Q.length)return'';const t={};
     for(const r of Q){(t[r.c.id]??={c:0,w:0}).c++;for(const i in r.win)(t[i]??={c:0,w:0}).w+=r.win[i]}
     const O=Object.entries(t).sort((x,y)=>y[1].c-x[1].c||y[1].w-x[1].w),same=(x,y)=>x.c===y.c&&x.w===y.w,tie=O.filter(o=>same(o[1],O[0][1])).length>1,mx=Math.max(...O.map(o=>o[1].w));
-    return`<div class="card"><h2>${tie?`Tied for ${NM[k]} of the year`:`${NM[k]==='EP'?'EP':'Album'} of the year: ${esc(IT[O[0][0]].t)}`}</h2>${O.slice(0,6).map(([id,v])=>`<div class="rk"><b class="f" style="font-size:22px">${O.findIndex(o=>same(o[1],v))+1}</b><div><b>${esc(IT[id].t)}</b><p>${esc(IT[id].a)}</p><p>${v.c?`${v.c} number one ${v.c===1?'pick':'picks'}, `:''}${v.w} ${v.w===1?'win':'wins'}</p><div class="mt"><i style="width:${v.w/mx*100}%"></i></div></div></div>`).join('')}</div>`};
+    return`<div class="card glass"><h2>${tie?`Tied for ${NM[k]} of the year`:`${k==='e'?'EP':'Album'} of the year: ${esc(IT[O[0][0]].t)}`}</h2>${O.slice(0,5).map(([id,v])=>`<div class="rk"><b class="f" style="font-size:32px">${O.findIndex(o=>same(o[1],v))+1}</b>${pic(IT[id],'th','medium')}<div><b>${esc(IT[id].t)}</b><p>${v.c?`${v.c} number one ${v.c===1?'pick':'picks'}, `:''}${v.w} ${v.w===1?'win':'wins'}</p><div class="mt"><i style="width:${v.w/mx*100}%"></i></div></div></div>`).join('')}</div>`};
   const vs={};for(const p of A)for(const k of['a','e'])for(const[w,l]of run(k,p[k]||'').duel){const y=[w,l].sort().join('|');((vs[y]??={})[w]??=[]).push(p.n)}
   const F=Object.entries(vs).map(([y,o])=>({y:y.split('|'),o,m:Math.min(...y.split('|').map(i=>(o[i]||[]).length))})).filter(x=>x.m).sort((a,b)=>b.m-a.m).slice(0,5);
-  return`<section class="w"><h1 tabindex="-1">Everyone’s picks</h1>${A.length?`<p>${A.length} ${A.length===1?'person has':'people have'} played.</p>`:'<p>Nobody’s in yet. Play it, then send the link.</p>'}
-  ${done?'':'<button class="go" data-a="back">Play it myself</button>'}${tab('a')}${tab('e')}
-  ${F.length?`<div class="card"><h2>Where you split</h2>${F.map(f=>`<div class="ln">${f.y.map(i=>`<b>${esc(IT[i].t)}:</b> ${f.o[i].map(esc).join(', ')}`).join('<br>')}</div>`).join('')}</div>`:''}
-  ${A.length?`<div class="card"><h2>Number one picks</h2>${A.map(p=>{const a=run('a',p.a),e=run('e',p.e||'');return`<div class="ln"><b>${esc(p.n)}:</b> ${a.any?esc(a.c.t):'no album'}${e.any?`, and ${esc(e.c.t)} for EP`:''}</div>`}).join('')}</div>`:''}
-  <a class="bt wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+u(msg()))}">Send to friends on WhatsApp</a><button data-a="share">${navigator.share?'Send another way':'Copy the link'}</button>
-  <details><summary>A friend’s picks didn’t show up?</summary><div class="st"><label for="pl">Copy their whole message and paste it here</label><textarea id="pl" rows="3"></textarea><button data-a="paste">Add them</button></div></details>
-  ${done?'<button class="txt" data-a="end">Back to my picks</button>':''}${S.P.length?'<button class="txt" data-a="clear">Clear everyone else</button>':''}</section>`}};
-const foot=()=>`<p style="text-align:center;font-size:15px;background:var(--dk);padding:14px 16px calc(14px + env(safe-area-inset-bottom))">Covers and previews come from Deezer. <button class="txt" style="display:inline;width:auto;font-size:15px" data-a="art">${S.draw?'Show real covers':'Covers not loading?'}</button></p>`;
-function draw(top){app.innerHTML=V[S.v]()+foot();if(S.v==='play')meter();store();sync();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
-function meter(){const k=S.k,r=S.ans[k].length;$('#ct').textContent=`${r+1} of ${N(k)}`;$('#pg').innerHTML=Array.from({length:N(k)},(_,n)=>`<i class="${n<r?'d':''}"></i>`).join('')}
-const sync=()=>{const w=$('#wa');if(w)S.n?w.href='https://wa.me/?text='+u(msg()):w.removeAttribute('href')};
-function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)}
-const need=()=>{if(S.v==='end'&&!S.n){toast('Type your name first');$('#nm').focus();return true}};
+  return`<section class="back">${pic(a0.any?a0.c:LIST.a[0],'bg')}<div class="w"><h1 tabindex="-1">Everyone’s picks</h1><p>${A.length} ${A.length===1?'person has':'people have'} played. Your picks are locked in, ${esc(S.n)}.</p>${API&&failed?'<div class="card glass"><p>Couldn’t load everyone’s picks. Check your connection.</p><button data-a="reload">Try again</button></div>':''}
+  ${tab('a')}${tab('e')}<div class="card glass"><h2>Who picked what</h2>${A.map(p=>{const a=run('a',p.a||''),e=run('e',p.e||'');return`<div class="ln">${a.any?pic(a.c,'th','medium'):'<i></i>'}${e.any?pic(e.c,'th','medium'):'<i></i>'}<div><b class="f" style="font-size:25px">${esc(p.n)}</b><br>${a.any?esc(a.c.t):'No album'}${e.any?`<br>${esc(e.c.t)}`:''}</div></div>`}).join('')}</div>
+  ${F.length?`<div class="card glass"><h2>Where you split</h2>${F.map(f=>`<div class="ln">${f.y.map(i=>pic(IT[i],'th','medium')).join('')}<div>${f.y.map(i=>`<b>${esc(IT[i].t)}:</b> ${f.o[i].slice(0,6).map(esc).join(', ')}${f.o[i].length>6?` and ${f.o[i].length-6} more`:''}`).join('<br>')}</div></div>`).join('')}</div>`:''}
+  <div class="card glass"><h2>${API?'Get more people in':'Send your picks'}</h2>${wa(API?'Invite friends on WhatsApp':'Send my picks on WhatsApp')}</div>
+  ${API?'':'<details><summary>A friend’s picks didn’t show up?</summary><div class="st"><label for="pl">Copy their whole message and paste it here</label><textarea id="pl" rows="3"></textarea><button data-a="paste">Add them</button></div></details>'}<p class="sm" style="text-align:center">Covers and previews come from Deezer.</p></div></section>`}};
+function draw(top){app.innerHTML=V[S.v]();if(S.v==='play'){meter();ahead()}if(S.v==='start')load();store();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
+const view=v=>{$('#toast').hidden=true;S.v=v;draw(true)};
+function meter(){const k=S.k,r=S.ans[k].length;$('#ct').textContent=`${r+1}/${N(k)}`;$('#pg').innerHTML=Array.from({length:N(k)},(_,n)=>`<i class="${n<r?'d':''}"></i>`).join('')}
+const ahead=()=>{const r=S.ans[S.k].length;warm(LIST[S.k][r+2]);warm(LIST[S.k][r+3])};
+async function load(){const L=LIST.a.slice(0,4);let n=0;const go=()=>$$('[data-a^=begin]').forEach(b=>b.disabled=false),t=setTimeout(go,5000);
+  await Promise.all(L.map(i=>warm(i).then(()=>{const b=$('#ld i');if(b)b.style.width=++n/L.length*100+'%'})));clearTimeout(t);go();const l=$('#ld');if(l)l.style.visibility='hidden'}
+function toast(m,ms=3000){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+
+/* Shared scoreboard */
+async function call(body){const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(API,body?{method:'POST',body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+const clean=P=>(Array.isArray(P)?P:[]).filter(p=>p&&typeof p.n==='string'&&/^[0-3]*$/.test(p.a??'')&&/^[0-3]*$/.test(p.e??'')).map(p=>({n:p.n.slice(0,20),a:p.a||'',e:p.e||''}));
+async function refresh(quietly){if(!API||!S.done)return;const was=JSON.stringify(remote),f=failed;try{const r=await call();if(!r.ok)throw 0;remote=clean(r.picks);failed=false}catch(e){failed=!remote}
+  if(S.v==='board'&&(JSON.stringify(remote)!==was||failed!==f||!quietly)){const y=scrollY;draw();scrollTo(0,y)}}
+setInterval(()=>document.visibilityState==='visible'&&S.v==='board'&&refresh(true),20000);
+async function lock(){if(busy)return;S.n=$('#nm').value.replace(/\s+/g,' ').trim();if(!S.n){toast('Type your name first');return $('#nm').focus()}
+  if(!API){S.done=true;return view('board')}
+  busy=true;const b=$('#lk');b.disabled=true;b.textContent='Locking in…';const a=run('a',S.ans.a),e=run('e',S.ans.e);let r;
+  try{r=await call({id:S.id,...mine(),album:a.any?a.c.t:'',ep:e.any?e.c.t:''})}catch(x){r={why:'net'}}busy=false;
+  if(r.ok||r.why==='device'){remote=clean(r.picks);failed=false;S.done=true;view('board');if(!r.ok)toast('You’d already played, so your first picks count.',5000);return}
+  b.disabled=false;b.textContent='Lock in my picks';if(r.why==='name'){toast('That name’s taken. Add your last initial.',5000);$('#nm').focus()}else toast('Couldn’t save. Check your connection and try again.',5000)}
 
 const DO={
-pick(d,b){if(busy)return;busy=true;const k=S.k,sides=[...app.querySelectorAll('.side')],mine=sides.indexOf(b.closest('.side')),chal=sides.findIndex(s=>s.querySelector('[data-a="pick:1"]'));
-  /* the winner's player stays untouched, so its song keeps going; only the other side changes */
-  const stay=d==='0'||d==='2'?1-chal:chal,go=sides[1-stay];if(d<'2')sides[mine].classList.add('won');go.classList.add('out');navigator.vibrate?.(12);
-  setTimeout(()=>{S.ans[k]+=d;S.flip=stay===1?1:0;busy=false;if(over(k)){S.v='end';return draw(true)}
+begin(v){S.sound=v==='1';view('play');if(S.sound)listen($$('.side')[0])},
+sound(_,b){S.sound=!S.sound;if(!S.sound)$$('.side').forEach(quiet);else listen($$('.side').find(s=>IT[s.dataset.id].dz));b.outerHTML=sndBtn();store()},
+listen(_,b){if(!S.sound){S.sound=true;$('.snd').outerHTML=sndBtn()}listen(b.closest('.side'))},
+pick(d,b){if(busy)return;busy=true;clearTimeout(hov);const k=S.k,sides=$$('.side'),me=sides.indexOf(b.closest('.side')),chal=sides.findIndex(s=>s.querySelector('[data-a="pick:1"]'));
+  const stay=d==='0'||d==='2'?1-chal:chal,go=sides[1-stay];if(d<'2')sides[me].classList.add('won');go.classList.add('out');quiet(go);navigator.vibrate?.(12);
+  setTimeout(()=>{S.ans[k]+=d;S.flip=stay===1?1:0;busy=false;if(over(k))return view(k==='a'?'half':'end');
     const x=LIST[k][S.ans[k].length+1],st=sides[stay];st.classList.remove('won');st.querySelector('.pick').dataset.a='pick:0';st.querySelector('.txt').dataset.a='pick:3';
-    go.className='side';go.innerHTML=side(x,true);void go.offsetWidth;go.classList.add('in');meter();store()},d<'2'?380:120)},
-send(_,b,e){if(need())e.preventDefault()},
-async share(){if(need())return;const t=msg();if(navigator.share){try{await navigator.share({text:t})}catch(e){}return}try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in your chat.')}catch(e){toast('Couldn’t copy. Use the WhatsApp button.')}},
-eps(){S.k='e';S.flip=0;S.v='play';draw(true)},board(){S.v='board';draw(true)},end(){S.v='end';draw(true)},back(){S.v='play';draw(true)},
-again(){S.k='a';S.ans={a:'',e:''};S.flip=0;S.v='play';draw(true)},art(){S.draw=!S.draw;draw()},
-paste(){const n=take($('#pl').value);if(!n)return toast('No picks in that. Copy the whole message.');draw();toast(`${n} added`)},
-clear(_,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear';return}S.P=[];draw()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,v]=b.dataset.a.split(':');DO[a](v,b,e)});
-document.addEventListener('input',e=>{if(e.target.id==='nm'){S.n=e.target.value.trim();store();sync()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')e.target.blur()});
-const hello=()=>{if(S.v==='play'&&S.P.length&&!S.ans.a)toast(`${S.P[0].n}${S.P.length>1?` and ${S.P.length-1} more`:''} played. Your turn.`)};
-const hash=()=>{if(location.hash===seen||!/^#r-/.test(location.hash))return;seen=location.hash;if(take(seen)&&over('a'))S.v='board'};
-addEventListener('hashchange',()=>{hash();draw(true);hello()});
+    go.className='side';go.dataset.id=x.id;go.innerHTML=side(x,true);void go.offsetWidth;go.classList.add('in');if(S.sound)listen(go);meter();ahead();store()},d<'2'?380:120)},
+eps(){S.k='e';S.flip=0;view('play');if(S.sound)listen($$('.side')[0])},skipeps(){view('end')},
+async share(){const t=msg();if(navigator.share){try{await navigator.share({text:t})}catch(e){}return}try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in your chat.')}catch(e){toast('Couldn’t copy. Use the WhatsApp button.')}},
+paste(){const n=take($('#pl').value);if(!n)return toast('No picks in that. Copy the whole message.');draw();toast(`${n} added`)},reload(){refresh()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');DO[a](v,b,e)});
+document.addEventListener('submit',e=>{e.preventDefault();lock()});
+document.addEventListener('input',e=>{if(e.target.id==='nm'){S.n=e.target.value.trim();store()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)$$('.side').forEach(quiet)});
+const hash=()=>{if(API||location.hash===seen||!/^#r-/.test(location.hash))return;seen=location.hash;take(seen)};
+addEventListener('hashchange',()=>{hash();draw(true)});
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.ans)S={...fresh(),...o}}catch(e){}
-hash();if(S.v==='play'&&over(S.k))S.v='end';draw();hello();
+hash();
+/* one go: once locked in, this browser only ever shows the results */
+if(S.done)S.v='board';else if(over('e'))S.v='end';else if(over('a'))S.v=S.k==='e'&&S.ans.e?'play':S.v==='end'?'end':'half';else S.v=S.ans.a?'play':'start';
+draw();refresh(true);
 }
 </script>
 </body>
