@@ -51,7 +51,7 @@ input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #ff
 .so{display:flex;justify-content:center}.so .snd{width:auto;height:auto;padding:4px 16px;border-radius:22px}.so .snd span{position:static;width:auto;height:auto;clip-path:none}.other{text-align:center;justify-items:center}.other .fan{width:200px;height:112px;margin:0}.other .fan img{width:104px;height:104px;left:calc(50% - 52px)}
 .bk{width:44px;min-height:44px;padding:0;border:0;margin-left:-10px}
 .err{background:#fff;color:var(--dk);border-radius:14px;padding:12px 14px;font-size:16px;font-weight:600;text-align:left;user-select:text;-webkit-user-select:text}
-.yt{position:absolute;inset:0;opacity:0;transition:opacity .3s}.live .yt{opacity:1}.two:has(.foc) .side:not(.foc):has(.yt)::after{z-index:0}.two:has(.foc) .side:not(.foc):has(.yt) :is(.pick,.ft){opacity:.4}@media(max-width:759px){.cd{padding:8px;gap:2px 10px}.pick b{font-size:clamp(25px,7.400vw,38px)}.pick em{padding:12px 4px}.ft{padding:0 4px 0 8px}}
+#dk{position:absolute;left:0;top:0;width:0;height:0;z-index:3}#dk>div{position:absolute;left:0;top:0;overflow:hidden;opacity:0;pointer-events:none;background:#000;transition:opacity .25s}#dk>.on{opacity:1;pointer-events:auto}#dk iframe{width:100%;height:100%;border:0;display:block}@media(max-width:759px){.cd{padding:8px;gap:2px 10px}.pick b{font-size:clamp(25px,7.400vw,38px)}.pick em{padding:12px 4px}.ft{padding:0 4px 0 8px}}
 .mypick{justify-items:center;text-align:center}.mypick .box{width:min(100%,340px);height:auto;aspect-ratio:1;border-radius:18px}.mypick .lk{margin:0}.mini{grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:12px}.mini .fan{width:96px;height:72px}.mini .fan img{width:62px;height:62px;left:17px;top:5px}.mini .fan img:nth-child(2){transform:translateX(-14px) rotate(-10deg) scale(.88)}.mini .fan img:nth-child(3){transform:translateX(14px) rotate(10deg) scale(.88)}.mini .go{grid-column:1/-1;min-height:62px;font-size:23px}
 .ic{width:auto;min-height:44px;padding:4px 14px;font-size:15px;border-width:1px;border-radius:22px;transition:background .2s,opacity .2s}.ic>svg{width:22px;height:22px}.ic:disabled{opacity:.3}.ic.sure{background:#fff;color:var(--dk)}.sh{display:none}.ends{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.ends .ic{white-space:nowrap;padding:4px 12px}
 @media(max-width:759px){.lg{display:none}.sh{display:inline}.bar{gap:6px 4px}.bar .ic{width:44px;padding:0;border:0}.bar .ic span{display:none}.bar .ic.sure{border-radius:50%}.bar h1{font-size:31px;white-space:nowrap}}
@@ -72,14 +72,14 @@ input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #ff
 .fun{display:flex;gap:10px}
 /* video stretches to its own shape */
 body:has(.two.st) #toast{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}@media(min-width:760px){.side .cd{grid-template-columns:auto}.side :is(.sg,.pick,.ft){width:0;min-width:100%}}
-.box{transition:width .35s cubic-bezier(.3,1,.4,1)}@media(min-width:760px){.side.live .box:has(.yt){width:min(calc(var(--sq)*1.7778),43vw)}}
-.mypick .box{transition:none}.mypick.live .box:has(.yt){width:100%;aspect-ratio:16/9;min-height:200px}
+.box{transition:width .35s cubic-bezier(.3,1,.4,1)}@media(min-width:760px){.side.vid .box{width:min(calc(var(--sq)*1.7778),43vw)}}
+.mypick .box{transition:none}.mypick.vid .box{width:100%;aspect-ratio:16/9;min-height:200px}
 .two.st{display:flex;flex-direction:column}.st .side{flex:1 1 0;transition:flex-grow .4s cubic-bezier(.3,1,.4,1);padding:5px 8px}.st .side.big{flex-grow:2.1}.st .vs{display:none}.st .side+.side{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .st .big .cd{padding:0 0 4px;grid-template:"box box" auto "sg sg" auto "pick pick" auto "links not" auto/1fr auto;gap:2px 8px;overflow:hidden}
 .st .big .box{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border-radius:0;box-shadow:none;background:#0006}.st .big .box>img{object-fit:contain;position:absolute;inset:0}
 .st .big .sg{padding:0 6px}.st .big .pick{display:grid;grid-template:"b em" 1fr "s em" 1fr/1fr 116px;gap:0 12px;text-align:left;padding:0 12px;align-items:center;justify-items:start}.st .big .pick b{grid-area:b;font-size:clamp(25px,7.200vw,31px);align-self:end}.st .big .pick span{grid-area:s;align-self:start}.st .big .pick em{grid-area:em;margin:0;text-align:center}
 .st .big .lk{margin:0 0 0 6px;justify-content:flex-start}.st .big .ft .txt{padding:4px 14px}
-.st .side:not(.big) .cd{grid-template:"box pick" 1fr "box not" auto/116px 1fr;gap:0 10px}.st .side:not(.big) .box{width:116px;height:116px;align-self:center}.st .side:not(.big) :is(.sg,.lk){display:none}.st .side:not(.big) .yt{opacity:0;pointer-events:none;visibility:hidden}.st .side:not(.big) .pb{display:flex;width:48px;height:48px;right:6px;bottom:6px}.st .side:not(.big) .ft .txt{min-height:36px}.st .side:not(.big) .pick em{padding:10px;margin-top:4px}.st .side:not(.big) .pick b{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st .side:not(.big) .cd{grid-template:"box pick" 1fr "box not" auto/116px 1fr;gap:0 10px}.st .side:not(.big) .box{width:116px;height:116px;align-self:center}.st .side:not(.big) :is(.sg,.lk){display:none}.st .side:not(.big) .pb{display:flex;width:48px;height:48px;right:6px;bottom:6px}.st .side:not(.big) .ft .txt{min-height:36px}.st .side:not(.big) .pick em{padding:10px;margin-top:4px}.st .side:not(.big) .pick b{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .two.st:has(.foc) .side:not(.foc)::after{opacity:.45}.two.st:has(.foc) .side:not(.foc) .cd{transform:none}.two.st .side:not(.foc) :is(.pick,.ft){opacity:1!important}
 /* start, end */
 .full{min-height:100dvh;position:relative;overflow:hidden;overflow:clip;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}.full .glass{position:relative;z-index:1;width:100%;max-width:460px;padding:26px 22px;display:grid;gap:16px;text-align:center}
@@ -98,8 +98,8 @@ summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:p
 </style>
 </head>
 <body>
-<main id="app"></main><div id="toast" role="status" hidden></div>
-<script src="config.js?v=13"></script><script src="albums.js?v=13"></script><script src="art.js?v=13"></script>
+<main id="app"></main><div id="dk"></div><div id="toast" role="status" hidden></div>
+<script src="config.js?v=14"></script><script src="albums.js?v=14"></script><script src="art.js?v=14"></script>
 <script>
 {
 const API=(window.CONFIG?.api||'').trim(),PAGE=location.origin+location.pathname,LIST=ALBUMS,IT={},NM={a:'album',e:'EP'},N=k=>LIST[k].length-1;
@@ -146,7 +146,7 @@ const grow=s=>$$('.side').forEach(x=>x.classList.toggle('big',x===s));
 const shape=()=>{const t=$('.two');if(!t)return;t.classList.toggle('st',stack());if(!$('.side.big'))grow($$('.side')[0])};
 TALL.addEventListener('change',()=>shape());
 const focus=s=>{if(s)grow(s);$$('.side').forEach(x=>x.classList.toggle('foc',x===s))};
-const quiet=s=>{const p=s.yp;s.wait=null;if(p){p.want=p.on=false;if(p.q)p.q[1]=false;try{p.ready&&p.api.pauseVideo()}catch(e){}}for(const f of s.querySelectorAll('.box>iframe')){clearTimeout(f.t1);clearTimeout(f.t2);f.remove()}s.classList.remove('live','load')};
+const quiet=s=>{const p=yp(s);s.wait=null;if(p){p.want=p.on=false;if(p.q)p.q[1]=false;try{p.ready&&p.api.pauseVideo()}catch(e){}}for(const f of s.querySelectorAll('.box>iframe')){clearTimeout(f.t1);clearTimeout(f.t2);f.remove()}s.classList.remove('live','load','vid')};
 /* Safari (every iPhone and iPad browser too) only allows sound after a tap inside Deezer's own player.
    So there both cards get a ready player, and one tap on either plays it. Elsewhere the game starts the player itself. */
 const TAP=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)||/^((?!chrom|android|edg).)*safari/i.test(navigator.userAgent);
@@ -155,54 +155,63 @@ const dzUrl=(i,auto)=>{const app=(window.CONFIG?.deezerApp||'').trim(),t=i.songs
 function songs(i){if(!i?.dz||i.songs)return;i.songs=[];const n='dz_'+i.dz,c=document.createElement('script');window[n]=d=>{i.songs=(d?.data||[]).filter(t=>t.preview&&!/\b(intro|interlude|outro|skit)\b/i.test(t.title)).sort((a,b)=>(b.rank||0)-(a.rank||0)).map(t=>+t.id).filter(Boolean);c.remove();delete window[n]};c.onerror=()=>{i.songs=null;c.remove()};c.src=`https://api.deezer.com/album/${i.dz}/tracks?limit=50&output=jsonp&callback=${n}`;document.head.append(c)}
 const player=(i,auto)=>{songs(i);const f=document.createElement('iframe');f.title=`${i.t} preview, from Deezer`;f.allow='autoplay; encrypted-media; clipboard-write';f.src=dzUrl(i,auto);return f};
 /* YouTube first: 30 seconds from the most replayed part, then the album's next song.
-   Each side keeps one player for the whole game, so changing songs or albums only swaps the video.
+   The players live in their own layer (#dk) for the whole visit and follow the album they belong to, so nothing reloads
+   between songs, albums or screens. Computers get one per side. Phones and Safari share a single one: Safari unlocks sound
+   per player, so one tap covers the whole game.
    A video that refuses to play is skipped. Deezer steps in only when none of an album's videos will play.
    YouTube needs its player to be at least 200px square, with nothing on top of it. */
-const CLIP=30,YTok=()=>!!window.YT?.Player;let ytFail=false;
+const CLIP=30,YTok=()=>!!window.YT?.Player,dk=$('#dk'),decks=[],yp=s=>decks.find(p=>p.s===s),solo=()=>TAP||TALL.matches;let ytFail=false;
 {const c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=()=>ytFail=true;document.head.append(c);setTimeout(()=>{if(!YTok())ytFail=true},8000)}
 window.onYouTubeIframeAPIReady=()=>{if(S.sound&&S.v==='play')$$('.side').forEach(arm)};
 const useYT=s=>{const i=IT[s.dataset.id],b=s.querySelector('.box');return!ytFail&&!!i?.y?.some(e=>!e.x)&&(stack()||b.clientWidth>=199.5&&b.clientHeight>=199.5)};
 const step=(i,d)=>{const L=i.y,N=L.length;let n=((i.n||0)%N+N)%N;if(d)n=(n+d+N)%N;for(let k=0;k<N&&L[n].x;k++)n=(n+(d||1)+N)%N;i.n=n;return L[n]};
 const label=s=>{const i=IT[s.dataset.id],g=s.querySelector('.sg');if(!g||!i.y)return;const yt=useYT(s),e=yt&&step(i,0);g.querySelector('b').textContent=yt?e[2]:'Change song';g.querySelector('i').textContent=yt?`${i.n+1} of ${i.y.length}`:''};
-function ensure(s){const i=IT[s.dataset.id];if(s.yp||!YTok()||!useYT(s))return s.yp;const e=step(i,0),d=document.createElement('div');d.className='yt';d.innerHTML='<div></div>';s.querySelector('.box').append(d);
-  const p=s.yp={s,id:i.id,e,cued:e[0],vol:100};
+/* give this side a player */
+function bind(s){const had=yp(s);if(had||!YTok()||!useYT(s))return had;const n=solo()?0:Math.max(0,$$('.side').indexOf(s));let p=decks[n];
+  if(p){if(p.s?.isConnected)quiet(p.s);p.s=s;return p}
+  const i=IT[s.dataset.id],e=step(i,0),d=document.createElement('div');d.innerHTML='<div></div>';dk.append(d);p=decks[n]={s,d,id:i.id,e,cued:e[0],vol:100};
   p.api=new YT.Player(d.firstChild,{width:'100%',height:'100%',videoId:e[0],playerVars:{start:e[1],playsinline:1,rel:0},events:{
-    onReady(){if(s.yp!==p)return;p.ready=true;p.vol=p.api.getVolume?.()||100;if(p.q){const q=p.q;p.q=null;load(p,...q)}if(TAP&&!p.want)show(s)},
-    onStateChange(x){if(s.yp!==p)return;p.on=x.data===1;
-      if(p.on){if(TAP)p.touched=true;if(TAP&&!p.want){p.want=p.touched=true;if(S.v==='play'){focus(s);for(const o of $$('.side'))if(o!==s){if(o.yp){o.yp.want=false;o.yp.ready&&o.yp.api.pauseVideo()}else if(o.querySelector('.box>iframe')?.on)rest(o)}}}
+    onReady(){p.ready=true;p.vol=p.api.getVolume?.()||100;if(p.q){const q=p.q;p.q=null;load(p,...q)}if(TAP&&!p.want&&p.s&&S.sound)show(p.s)},
+    onStateChange(x){p.on=x.data===1;const s=p.s;
+      if(p.on){p.touched=true;if(!s){p.api.pauseVideo();return}if(TAP&&!p.want&&s.classList.contains('live')){p.want=true;if(s.matches('.side'))focus(s)}
         if(!p.want){p.api.pauseVideo();return}p.since=Date.now();fade(p);if(s.dataset.id===p.id)show(s)}
-      if(x.data===0&&p.want&&Date.now()-(p.hopped||0)>1500)hop(s,1)},
-    onError(x){if(s.yp!==p)return;console.warn(`YouTube wouldn't play ${p.e[2]} (${p.e[0]}), code ${x.data}`);p.e.x=1;const i=IT[p.id];if(x.data===153)for(const e of i.y)e.x=1;
-      if(i.y.some(e=>!e.x)){load(p,i,p.want);return}const w=p.want;s.yp=null;try{p.api.destroy()}catch(e){}d.remove();s.classList.remove('live','load');label(s);w?listen(s):TAP&&arm(s)}}});
+      if(x.data===0&&p.want&&s&&Date.now()-(p.hopped||0)>1500)hop(s,1)},
+    onError(x){console.warn(`YouTube wouldn't play ${p.e[2]} (${p.e[0]}), code ${x.data}`);p.e.x=1;const i=IT[p.id],s=p.s;if(x.data===153)for(const e of i.y)e.x=1;
+      if(i.y.some(e=>!e.x)){load(p,i,p.want);return}const w=p.want;if(!s)return;quiet(s);p.s=null;if(s.dataset.id!==i.id)return;label(s);w?listen(s):TAP&&arm(s)}}});
   return p}
+/* keep each player exactly over its album's cover */
+(function follow(){for(const p of decks){const on=!!p.s?.isConnected&&p.s.classList.contains('live');if(on!==p.vis){p.vis=on;p.d.classList.toggle('on',on)}
+  if(p.s?.isConnected){const b=p.s.querySelector('.box'),q=b.getBoundingClientRect(),k=[q.left+scrollX,q.top+scrollY,b.offsetWidth,b.offsetHeight,p.s.matches('.st .big')?'23px 23px 0 0':'16px'].join();if(k!==p.k){p.k=k;const[x,y,w,h]=k.split(',');Object.assign(p.d.style,{transform:`translate(${x}px,${y}px)`,width:w+'px',height:h+'px',borderRadius:k.split(',')[4]})}}}
+  requestAnimationFrame(follow)})();
+dk.addEventListener('pointerover',e=>{const s=decks.find(p=>p.d.contains(e.target))?.s;if(e.pointerType==='mouse'&&s?.matches('.side')&&!busy){clearTimeout(hov);held=null;focus(s)}});
 const fade=p=>{const t=Date.now(),v=p.vol;(function up(){if(!p.on)return;const k=Math.min(1,(Date.now()-t)/260);p.api.setVolume?.(v*k);if(k<1)setTimeout(up,30)})()};
-function load(p,i,auto){const e=step(i,0),t=p.t0=Date.now()+Math.random();p.id=i.id;p.e=e;p.last=null;p.on=false;p.want=auto;if(p.s.dataset.id===i.id)label(p.s);if(!p.ready){p.q=[i,auto];return}
+function load(p,i,auto){const e=step(i,0),t=p.t0=Date.now()+Math.random();p.id=i.id;p.e=e;p.last=null;p.on=false;p.want=auto;if(p.s?.dataset.id===i.id)label(p.s);if(!p.ready){p.q=[i,auto];return}
   if(p.cued===e[0]){if(auto)p.api.playVideo()}else{p.cued=e[0];p.api[auto?'loadVideoById':'cueVideoById']({videoId:e[0],startSeconds:e[1]})}
   /* an ad, or a browser that wants a tap: show the player as it is */
-  if(auto)setTimeout(()=>{if(p.t0===t&&p.want&&!p.on&&p.s.dataset.id===p.id)show(p.s)},6000)}
+  if(auto)setTimeout(()=>{if(p.t0===t&&p.want&&!p.on&&p.s?.dataset.id===p.id)show(p.s)},TAP?1800:6000)}
+const hush=s=>{for(const o of $$('.side,.mypick'))if(o!==s)quiet(o)};
 /* change song: -1 back, 1 forward */
-function hop(s,d){const i=IT[s.dataset.id],p=s.yp;if(p){step(i,d);p.hopped=Date.now();if(TAP&&!p.touched){load(p,i,false);return}for(const o of $$('.side'))if(o!==s)TAP?o.yp&&(o.yp.want=false,o.yp.ready&&o.yp.api.pauseVideo()):quiet(o);load(p,i,true);return}
-  if(useYT(s)){step(i,d);label(s);listen(s);return}
+function hop(s,d){const i=IT[s.dataset.id];if(useYT(s)){step(i,d);label(s);const p=bind(s);if(!p){listen(s);return}p.hopped=Date.now();hush(s);load(p,i,true);return}
   if(!i.songs?.length)return listen(s);i.n=((i.n||0)+d+i.songs.length)%i.songs.length;quiet(s);TAP?arm(s):listen(s)}
-setInterval(()=>{for(const s of $$('.side,.mypick')){const p=s.yp;if(!p?.on||!p.want)continue;const t=p.api.getCurrentTime?.()||0,end=p.e[1]+CLIP;
-  const was=p.last??t;p.last=t;if(t>=end&&was<end&&t-was<8)hop(s,1);else if(t>end-.5&&t<end)p.api.setVolume?.(p.vol*(end-t)/.5);else if(Date.now()-p.since>900)p.vol=p.api.getVolume?.()??p.vol}},100);
-function arm(s){if(s.querySelector('.box>iframe'))return;if(useYT(s)){const p=ensure(s);if(p&&TAP&&p.ready)show(s);return}if(!TAP)return;const i=IT[s.dataset.id];if(!i?.dz)return;const f=player(i);
+setInterval(()=>{for(const p of decks){if(!p.on||!p.want)continue;if(!p.s?.isConnected){p.want=false;p.api.pauseVideo();continue}const t=p.api.getCurrentTime?.()||0,end=p.e[1]+CLIP;
+  const was=p.last??t;p.last=t;if(t>=end&&was<end&&t-was<8)hop(p.s,1);else if(t>end-.5&&t<end)p.api.setVolume?.(p.vol*(end-t)/.5);else if(Date.now()-p.since>900)p.vol=p.api.getVolume?.()??p.vol}},100);
+/* get a side ready without playing it */
+function arm(s){if(s.querySelector('.box>iframe'))return;if(useYT(s)){if(solo()&&s.matches('.side:not(.big)'))return;const p=bind(s);if(!p||p.want)return;const i=IT[s.dataset.id];if(p.id!==i.id||p.e!==step(i,0))load(p,i,false);if(TAP&&p.ready)show(s);return}if(!TAP)return;const i=IT[s.dataset.id];if(!i?.dz)return;const f=player(i);
   f.onload=()=>setTimeout(()=>f.isConnected&&show(s),400);s.querySelector('.box').append(f)}
-/* start the next album in this side's player while the old card is still leaving */
-const prime=(s,i)=>{const p=s.yp;if(!p||!S.sound||!i)return;quiet(s);const auto=!TAP||!!p.touched;if(auto)for(const o of $$('.side'))if(o!==s)TAP?o.yp&&(o.yp.want=false,o.yp.ready&&o.yp.api.pauseVideo()):quiet(o);load(p,i,auto)};
-/* put another album in a side without touching its player */
-function fill(s,i,ch){s.className='side';grow(s);s.dataset.id=i.id;const t=document.createElement('template');t.innerHTML=side(i,ch);const n=t.content,o=s.querySelector('.cd'),m=n.querySelector('.cd');s.querySelector('.bg').replaceWith(n.querySelector('.bg'));
-  o.querySelector('.box>img').replaceWith(m.querySelector('.box>img'));o.querySelector('.pb').replaceWith(m.querySelector('.pb'));for(const c of['.sg','.pick','.ft'])o.querySelector(c).replaceWith(m.querySelector(c));label(s);void s.offsetWidth;
-  if(!S.sound)return;const p=s.yp;if(!p||!i.y?.some(e=>!e.x)){start(s);return}if(p.on)show(s);else if(p.want)s.classList.add('load');else if(TAP&&p.ready)show(s)}
-const armAll=()=>{if(TAP&&S.sound&&S.v==='play')$$('.side').forEach(arm)};
+/* start the next album while the old card is still leaving */
+const prime=(s,i)=>{if(!S.sound||!i||!i.y?.some(e=>!e.x)||ytFail)return;if(solo())grow(s);quiet(s);const p=yp(s)||decks[solo()?0:$$('.side').indexOf(s)];if(!p)return;if(p.s!==s){if(p.s?.isConnected)quiet(p.s);p.s=s}hush(s);load(p,i,!TAP||!!p.touched)};
+/* put another album in a side */
+function fill(s,i,ch){s.className='side';grow(s);s.dataset.id=i.id;s.innerHTML=side(i,ch);label(s);void s.offsetWidth;
+  if(!S.sound)return;const p=yp(s);if(!p||p.id!==i.id){start(s);return}if(p.on)show(s);else if(p.want)s.classList.add('load');else if(TAP&&p.ready)show(s)}
+const armAll=()=>{if(S.sound&&S.v==='play')$$('.side').forEach(arm)};
 /* Stop a side. In Safari it gets a fresh player, so it can be tapped again. */
 const rest=s=>{quiet(s);if(TAP&&S.sound)arm(s)};
 /* tapped is true when someone asked for the song, rather than it starting by itself */
-function listen(s,tapped){const i=IT[s.dataset.id];if(s.querySelector('.box>iframe')||(s.yp?.want&&S.sound))return;const others=()=>$$('.side').forEach(x=>x===s?quiet(x):rest(x));
-  if(useYT(s)){others();s.classList.add('load');const p=ensure(s);if(p){load(p,i,true);return}const w=s.wait={};const t=setInterval(()=>{if(s.wait!==w||!s.isConnected)return clearInterval(t);if(YTok()||ytFail){clearInterval(t);s.wait=null;s.classList.remove('load');listen(s,tapped)}},80);return}
+function listen(s,tapped){const i=IT[s.dataset.id];{const p=yp(s);if(s.querySelector('.box>iframe')||(p?.want&&(p.on||Date.now()-p.t0<2500)))return}const others=()=>$$('.side').forEach(x=>x===s?quiet(x):rest(x));
+  if(useYT(s)){hush(s);s.classList.add('load');const p=bind(s);if(p){load(p,i,true);return}const w=s.wait={};const t=setInterval(()=>{if(s.wait!==w||!s.isConnected)return clearInterval(t);if(YTok()||ytFail){clearInterval(t);s.wait=null;s.classList.remove('load');listen(s,tapped)}},80);return}
   if(!i.dz){if(tapped&&i.y)open('https://www.youtube.com/watch?v='+i.y[0][0],'_blank','noopener');return}
   others();const f=player(i,1);s.querySelector('.box').append(f);s.classList.add('load');setTimeout(()=>f.isConnected&&show(s),3500)}
-const show=s=>{s.classList.remove('load');s.classList.add('live')};
+const show=s=>{s.classList.remove('load');s.classList.add('live');s.classList.toggle('vid',!!yp(s))};
 /* Deezer covers its player with a pop-up after 10 seconds, unless the page has an app ID.
    So each album plays as a run of short clips: the next song loads at 8 seconds and takes over by 9.5. */
 let ended=null;
@@ -212,17 +221,20 @@ function cut(s,f){if(!f.isConnected)return;const i=IT[s.dataset.id];
   if(!f.next)i.n=(i.n||0)+1;ended=s.querySelector('.box');rest(s)}
 addEventListener('message',e=>{if(e.origin!=='https://widget.deezer.com'||!/^(play|pause)$/.test(e.data?.action))return;let f;const s=$$('.side').find(s=>f=[...s.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source));if(!s)return;
   if(e.data.action==='pause'){f.held=true;f.next?.remove();f.next=null;return}f.held=false;for(const o of s.querySelectorAll('iframe'))if(o!==f&&o.next===f){clearTimeout(o.t2);o.remove()}show(s);
-  if(TAP){focus(s);for(const x of $$('.side'))if(x!==s){const g=x.querySelector('iframe');if(x.yp)quiet(x);else if(g?.on)rest(x)}}
+  if(TAP){focus(s);for(const x of $$('.side'))if(x!==s){const g=x.querySelector('iframe');if(yp(x))quiet(x);else if(g?.on)rest(x)}}
   if(f.on||(window.CONFIG?.deezerApp||'').trim())return;f.on=true;f.t1=setTimeout(upNext,8000,s,f);f.t2=setTimeout(cut,9500,s,f)});
 /* On a PC focus follows the cursor. After a pick nothing dims until the cursor moves to the other album or onto a cover. */
 let held=null,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 /* Touchscreen laptops have both, so go by whichever was used last */
 for(const t of['pointerdown','pointermove'])addEventListener(t,e=>{mouse=e.pointerType==='mouse'},{capture:true,passive:true});
 app.addEventListener('pointerover',e=>{const s=e.pointerType==='mouse'&&!busy&&e.target.closest('.side');if(!s||(s===held&&!e.target.closest('.box')))return;held=null;focus(s)});
-app.addEventListener('pointerleave',()=>{if(mouse)focus(null)});
-const start=(s,tapped)=>{if(TAP){if(tapped||stack())focus(s);armAll();const p=s.yp;if(!tapped||!p?.ready)return;
-  for(const o of $$('.side'))if(o!==s&&o.yp){o.yp.want=false;o.yp.ready&&o.yp.api.pauseVideo()}load(p,IT[s.dataset.id],true);show(s);setTimeout(()=>{if(p.want&&!p.on)toast('Tap play on the video')},1200);return}if(!mouse)focus(s);listen(s,tapped)};
-let hov;app.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.box');clearTimeout(hov);if(b!==ended)ended=null;if(!TAP&&b&&b!==ended&&S.sound&&!busy)hov=setTimeout(()=>b.isConnected&&listen(b.closest('[data-id]')),180)});
+app.addEventListener('pointerleave',e=>{if(mouse&&!dk.contains(e.relatedTarget))focus(null)});
+const start=(s,tapped)=>{if(TAP){if(tapped||stack())focus(s);if(!useYT(s)){arm(s);return}const p=bind(s);if(!p)return;if(!p.touched&&!tapped){arm(s);return}
+  hush(s);load(p,IT[s.dataset.id],true);setTimeout(()=>{if(p.want&&!p.on)toast('Tap play on the video')},1900);return}if(!mouse)focus(s);listen(s,tapped)};
+/* Browsers stay silent until the first tap or key after the page loads, so pick the music up from there */
+let woke=false;for(const t of['pointerdown','keydown'])addEventListener(t,()=>{woke=true},{capture:true,passive:true});
+document.addEventListener('click',e=>{if(TAP||S.v!=='play'||!S.sound||busy||e.target.closest('[data-a]')||decks.some(p=>p.on||p.want))return;start($('.side.foc')||$('.side.big')||$$('.side')[0])});
+let hov;app.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.box');clearTimeout(hov);if(b!==ended)ended=null;if(!TAP&&woke&&b&&b!==ended&&S.sound&&!busy)hov=setTimeout(()=>b.isConnected&&listen(b.closest('[data-id]')),180)});
 const ICON={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9.500l5 5M22 9.500l-5 5"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L9 12l10 7zM5 5h2.500v14H5z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM16.500 5h2.500v14h-2.500z" fill="currentColor"/></svg>',undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-4"/></svg>',redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'};
 const sndBtn=()=>`<button class="snd" data-a="sound" aria-pressed="${S.sound}">${S.sound?ICON.on+'<span>Sound on</span>':ICON.off+'<span>Muted</span>'}</button>`;
 
@@ -263,7 +275,7 @@ board(){const K=['a','e'].filter(k=>S.sent[k]).sort(k=>k===S.k?-1:1),A=everyone(
   ${F.length?`<div class="card glass"><h2>Where you split</h2>${F.map(f=>`<div class="ln">${f.y.map(i=>pic(IT[i],'th','medium')).join('')}<div>${f.y.map(i=>`<b>${esc(IT[i].t)}:</b> ${f.o[i].slice(0,6).map(esc).join(', ')}${f.o[i].length>6?` and ${f.o[i].length-6} more`:''}`).join('<br>')}</div></div>`).join('')}</div>`:''}
   <div class="card glass"><h2>Play again</h2><p>Just for fun. It won’t count, and your locked picks stay as they are.</p><div class="fun">${K.map(k=>`<button data-a="fun:${k}">${k==='a'?'Albums':'EPs'}</button>`).join('')}</div>${TEST?'<button class="txt" data-a="again">Testing: save another test entry</button>':''}</div><div class="card glass"><h2>${API?'Get more people in':'Send your picks'}</h2>${wa(API?'Invite friends on WhatsApp':'Send my picks on WhatsApp')}</div>
   ${API?'':'<details><summary>A friend’s picks didn’t show up?</summary><div class="st"><label for="pl">Copy their whole message and paste it here</label><textarea id="pl" rows="3"></textarea><button data-a="paste">Add them</button></div></details>'}<p class="sm" style="text-align:center">Covers and previews come from Deezer and YouTube.</p></div></section>`}};
-function draw(top){app.innerHTML=V[S.v]();if(S.v==='play')shape();for(const s of $$('.side,.mypick'))label(s);if(S.v==='play'){meter();ahead();if(S.sound)$$('.side').forEach(arm)}if(S.v==='start')warmUp();store();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
+function draw(top){for(const p of decks){if(p.s)quiet(p.s);p.s=null}app.innerHTML=V[S.v]();if(S.v==='play')shape();for(const s of $$('.side,.mypick'))label(s);if(S.v==='play'){meter();ahead();if(S.sound)$$('.side').forEach(arm)}if(S.v==='start')warmUp();store();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
 const view=v=>{if(v==='board'||v==='start')unpr();$('#toast').hidden=true;S.v=v;draw(true)};
 function meter(){const k=S.k,r=S.ans[k].length,g=$('#pg');$('#ct').textContent=`${Math.min(r+1,N(k))}/${N(k)}`;if(g.children.length!==N(k))g.innerHTML='<i></i>'.repeat(N(k));[...g.children].forEach((e,n)=>{e.style.transitionDelay=e.classList.contains('d')&&n>=r?(g.children.length-n)*25+'ms':'0ms';e.classList.toggle('d',n<r)});for(const b of $$('.un,.re'))b.disabled=!r}
 const ahead=()=>{const r=S.ans[S.k].length;warm(LIST[S.k][r+2]);warm(LIST[S.k][r+3])};
@@ -274,10 +286,10 @@ function toast(m,ms=3000){const t=$('#toast');t.textContent=m;t.hidden=false;cle
 async function call(body){const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(API,body?{method:'POST',body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 const clean=P=>(Array.isArray(P)?P:[]).filter(p=>p&&typeof p.n==='string'&&/^[0-3]*$/.test(p.a??'')&&/^[0-3]*$/.test(p.e??'')).map(p=>({n:p.n.slice(0,20),a:p.a||'',e:p.e||''}));
 async function refresh(quietly){if(!API||!S.done)return;const was=JSON.stringify(remote),f=failed;try{const r=await call();if(!r.ok)throw 0;remote=clean(r.picks);failed=false}catch(e){failed=!remote}
-  if(S.v==='board'&&(JSON.stringify(remote)!==was||failed!==f||!quietly)){const y=scrollY,k=$('.mypick iframe')?.closest('.mypick');if(k){const w=k.parentElement,t=document.createElement('template');t.innerHTML=V.board();const m=t.content.querySelector('.mypick'),n=[...t.content.querySelector('.w').children],j=n.indexOf(m);for(const c of[...w.children])if(c!==k)c.remove();k.before(...n.slice(0,j));k.after(...n.slice(j+1))}else draw();scrollTo(0,y)}}
+  if(S.v==='board'&&(JSON.stringify(remote)!==was||failed!==f||!quietly)){const y=scrollY,k=$('.mypick.live');if(k){const w=k.parentElement,t=document.createElement('template');t.innerHTML=V.board();const m=t.content.querySelector('.mypick'),n=[...t.content.querySelector('.w').children],j=n.indexOf(m);for(const c of[...w.children])if(c!==k)c.remove();k.before(...n.slice(0,j));k.after(...n.slice(j+1))}else draw();scrollTo(0,y)}}
 setInterval(()=>document.visibilityState==='visible'&&S.v==='board'&&refresh(true),20000);
 async function lock(){if(busy)return;const first=!S.done;if(first){S.n=$('#nm').value.replace(/\s+/g,' ').trim();if(!S.n){toast('Type your name first');return $('#nm').focus()}}
-  const M=mine(),saved=()=>{for(const k of['a','e'])if(M[k])S.sent[k]=1;S.done=true;const w=run(S.k,S.ans[S.k]).c;IT[w.id].n=0;view('board');const s=$('.mypick');if(s&&S.sound)TAP?arm(s):listen(s)};if(!API){saved();return party()}
+  const M=mine(),saved=()=>{for(const k of['a','e'])if(M[k])S.sent[k]=1;S.done=true;const w=run(S.k,S.ans[S.k]).c;IT[w.id].n=0;view('board');const s=$('.mypick');if(s&&S.sound)start(s)};if(!API){saved();return party()}
   $('#er').hidden=true;busy=true;const b=$('#lk'),label=b.textContent;b.disabled=true;b.textContent='Saving…';const T=k=>{const r=run(k,M[k]);return r.any?(TEST?'TEST: ':'')+r.c.t:''};let r;
   try{r=await call({id:(TEST?'TEST-':'')+S.id,...M,album:T('a'),ep:T('e')})}catch(x){r={why:'net'}}busy=false;
   /* the first version of the Sheet script can't take one battle at a time */
@@ -301,7 +313,7 @@ again0(_,b){const k=S.k;if(busy||!S.ans[k]||locked(k))return;const t=b.querySele
   clearTimeout(b.t);busy=true;clearTimeout(hov);b.classList.add('spin');$('#toast').hidden=true;navigator.vibrate?.([12,40,12]);const L=$$('.side');focus(null);L.forEach(quiet);L.forEach(e=>{e.className='side sweep'+(e.matches('.big')?' big':'')});S.ans[k]='';if(S.v==='play')meter();else $('.full .glass')?.animate?.([{},{opacity:0,transform:'translateY(-40px) scale(.96)'}],{duration:260,fill:'forwards'});
   setTimeout(()=>{busy=false;held=null;for(const i of LIST[k])i.n=0;view('play');const L=$$('.side');L.forEach(e=>e.classList.add('deal'));if(S.sound)start(L[0])},L.length?500:280)},
 back(){view(S.done?'board':'start')},save(){lock()},
-listen(_,b){const s=b.closest('[data-id]');if(!S.sound){S.sound=true;shape();const n=$('.snd');if(n)n.outerHTML=sndBtn()}if(s.matches('.mypick')){TAP?(arm(s),toast('Tap play once more')):listen(s,true);return}start(s,true)},
+listen(_,b){const s=b.closest('[data-id]');if(!S.sound){S.sound=true;shape();const n=$('.snd');if(n)n.outerHTML=sndBtn()}start(s,true)},
 pick(d,b){if(busy)return;busy=true;clearTimeout(hov);const k=S.k,sides=$$('.side'),me=sides.indexOf(b.closest('.side')),chal=sides.findIndex(s=>s.querySelector('[data-a="pick:1"]'));
   const stay=d==='0'||d==='2'?1-chal:chal,go=sides[1-stay];if(d<'2')sides[me].classList.add('won');go.classList.add('out');quiet(go);prime(go,LIST[k][S.ans[k].length+2]);navigator.vibrate?.(12);
   setTimeout(()=>{S.ans[k]+=d;busy=false;if(over(k)){view('end');party();return};
@@ -315,7 +327,7 @@ again(){if(!TEST)return;S={...fresh(),sound:S.sound};remote=null;for(const i in 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]')||(!busy&&e.target.closest('.box')?.querySelector('.pb'));if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');DO[a](v,b,e)});
 document.addEventListener('submit',e=>{e.preventDefault();lock()});
 document.addEventListener('input',e=>{if(e.target.id==='nm'){S.n=e.target.value.trim();store()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)$$('.side,.mypick').forEach(quiet);else armAll()});
+let was=null;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=decks.find(p=>p.want)?.s;$$('.side,.mypick').forEach(quiet)}else if(was?.isConnected&&S.sound)start(was);else armAll()});
 const hash=()=>{if(API||location.hash===seen||!/^#r-/.test(location.hash))return;seen=location.hash;take(seen)};
 addEventListener('hashchange',()=>{hash();draw(true)});
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.ans&&(o.rd||'test')===ROUND)S={...fresh(),...o,rd:ROUND}}catch(e){}
@@ -324,7 +336,7 @@ hash();
 if(S.sent===true)S.sent={a:over('a')?1:0,e:over('e')?1:0};if(!S.sent||typeof S.sent!=='object')S.sent={};S.done=!!(S.sent.a||S.sent.e);
 if(S.pr&&(!S.keep||S.v==='board'||S.v==='start'))unpr();
 if(S.pr)S.v=over(S.k)?'end':'play';else{const w=['a','e'].find(k=>over(k)&&!S.sent[k]);if(w){S.k=w;S.v='end'}else if(!(S.v==='play'&&S.ans[S.k]&&!S.sent[S.k]))S.v=S.done?'board':'start'}
-draw();refresh(true);
+draw();refresh(true);if(S.v==='play'&&S.sound)toast(TAP?'Tap play on the video':'Tap anywhere to start the music',5000);
 }
 </script>
 </body>
