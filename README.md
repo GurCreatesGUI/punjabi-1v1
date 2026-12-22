@@ -12,3 +12,11 @@ Two 2026 Punjabi albums at a time. Tap the better one, the winner stays on, and 
 - Covers load from Deezer, and 30-second previews play in [Deezer's widget](https://widget.deezer.com). No cover files are stored here. The drawings in `art.js` are original and appear only when a cover isn't available. To use your own file, save it under `covers/` and add `img: 'covers/name.jpg'` to that album.
 
 A personal, non-commercial project. Not affiliated with Deezer, YouTube or any artist or label.
+
+## Testing, then going live
+
+1. While `testing: true` in `config.js`, every saved row shows **TEST** in the Album and Device columns, and players get a **Play again** button.
+2. When testing is done, delete all the TEST rows in the Sheet.
+3. Set `testing: false` and push. Every browser gets a fresh go, and the one-go rule applies.
+
+The icons in `icons/` come from [Simple Icons](https://simpleicons.org) (CC0). The logos belong to their owners.

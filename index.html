@@ -16,7 +16,7 @@
 <style>
 @font-face{font-family:Anek;src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;ascent-override:100%;descent-override:30%;line-gap-override:0%;font-display:swap}
 @font-face{font-family:Anek;src:url(fonts/anek-gurmukhi.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;ascent-override:100%;descent-override:30%;line-gap-override:0%;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839}
-:root{color-scheme:dark;--dk:#0a0d22;--sun:#ffd21f;--gl:#ffffff24;--ln:#ffffff59;--sq:min(46vw,calc((100dvh - 210px)/2 - 34px))}
+:root{color-scheme:dark;--dk:#0a0d22;--sun:#ffd21f;--gl:#ffffff24;--ln:#ffffff59;--sq:min(46vw,calc((100dvh - 210px)/2 - 48px))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--dk);color:#fff;font:500 17px/1.4 Anek,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
 h1,h2,h3,.f{font-weight:800;font-stretch:80%;line-height:.96;letter-spacing:-.012em;margin:0;text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(46px,13vw,72px)}h2{font-size:32px}h1:focus{outline:0}p{margin:0}
@@ -33,7 +33,7 @@ input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #ff
 .two{display:grid;grid-template-rows:1fr 1fr;position:relative}
 .side{position:relative;overflow:hidden;display:grid;place-items:center;padding:10px 12px}.side+.side{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .cd{position:relative;z-index:1;width:100%;padding:12px;display:grid;grid-template-columns:var(--sq) 1fr;gap:4px 12px}
-.box{width:var(--sq);height:var(--sq);border-radius:16px;overflow:hidden;position:relative;background:#0005;box-shadow:0 6px 20px #0007;grid-row:1/3}
+.box{width:var(--sq);height:var(--sq);border-radius:16px;overflow:hidden;position:relative;background:#0005;box-shadow:0 6px 20px #0007}
 .box img{width:100%;height:100%;object-fit:cover;display:block}.box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .3s}.live iframe{opacity:1;pointer-events:auto}
 .pb{position:absolute;right:10px;bottom:10px;width:52px;height:52px;padding:0;border-radius:50%;background:#000a;border:2px solid #fff}.pb>svg{width:22px;height:22px}.live .pb,.load .pb{display:none}
 .eq{position:absolute;inset:0;display:none;place-items:center;background:#0007}.load .eq{display:grid}.eq span{display:flex;gap:6px;align-items:end;height:44px}.eq i{width:8px;height:100%;border-radius:4px;background:var(--sun);transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.5s}.eq i:nth-child(3){animation-delay:-.2s}.eq i:nth-child(4){animation-delay:-.65s}@keyframes eq{from{transform:scaleY(.2)}}
@@ -42,8 +42,9 @@ input,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid #ff
 .side::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(160deg,#04051299 0%,#040512b3 45%,#040512e0 100%)}.two:has(.foc) .side:not(.foc)::after{opacity:1}
 .cd{transition:transform .35s,box-shadow .35s}.two:has(.foc) .side:not(.foc) .cd{transform:scale(.965)}.foc .cd{box-shadow:0 0 0 1px #fff9,0 16px 50px #0009,0 0 60px #ffffff26}
 .out .cd{opacity:.2}.won .cd{box-shadow:0 0 0 4px var(--sun),0 12px 40px #0006}.in .cd{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateX(40px)}}
-@media(min-width:760px){:root{--sq:min(38vw,600px,calc(100dvh - 370px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.cd{width:auto;padding:18px;grid-template-columns:var(--sq);gap:10px}.box{grid-row:auto}.pick{height:auto}.pick b{font-size:42px}.pick span{font-size:17px}.vs{width:70px;height:70px;font-size:34px}.bar{padding:12px 24px 14px 32px}.bar h1{font-size:38px}}
-@media(max-height:480px) and (orientation:landscape){:root{--sq:min(22vw,calc(100dvh - 130px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.cd{width:100%;grid-template-columns:var(--sq) 1fr;padding:8px}.box{grid-row:1/3}.pick b{font-size:22px}.pick em{padding:6px}}
+@media(min-width:760px){:root{--sq:min(38vw,600px,calc(100dvh - 370px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.cd{width:auto;padding:18px;grid-template-columns:var(--sq);gap:10px}.pick{height:auto}.pick b{font-size:42px}.pick span{font-size:17px}.vs{width:70px;height:70px;font-size:34px}.bar{padding:12px 24px 14px 32px}.bar h1{font-size:38px}}
+@media(max-height:480px) and (orientation:landscape){:root{--sq:min(22vw,calc(100dvh - 130px))}.two{grid-template-rows:none;grid-template-columns:1fr 1fr}.cd{width:100%;grid-template-columns:var(--sq) 1fr;padding:8px}.pick b{font-size:22px}.pick em{padding:6px}}
+.ft{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.ft .txt{width:auto}.lk{display:flex;gap:2px;margin-left:-8px;flex:none}.lk a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}.lk img{filter:invert(1);opacity:.9}@media(hover:hover){.lk a:hover{background:#fff3}}
 /* start, half time */
 .full{min-height:100dvh;position:relative;overflow:hidden;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}.full .glass{position:relative;z-index:1;width:100%;max-width:460px;padding:26px 22px;display:grid;gap:16px;text-align:center}
 .tiles{position:absolute;inset:-6%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transform:rotate(-6deg) scale(1.15);filter:brightness(.6)}.tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}@media(min-width:760px){.tiles{grid-template-columns:repeat(7,1fr)}}
@@ -69,7 +70,8 @@ summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:p
 const API=(window.CONFIG?.api||'').trim(),PAGE=location.origin+location.pathname,LIST=ALBUMS,IT={},NM={a:'album',e:'EP'},N=k=>LIST[k].length-1;
 for(const k in LIST)for(const i of LIST[k])IT[i.id]=i;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app'),u=encodeURIComponent,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='punjabi1v1',uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),fresh=()=>({v:'start',k:'a',ans:{a:'',e:''},flip:0,n:'',P:[],sound:true,done:false,id:uid()});
+/* While testing, rows are marked TEST in the Sheet. Turning it off gives every browser a fresh go. */
+const TEST=!!window.CONFIG?.testing,ROUND=TEST?'test':'real',KEY='punjabi1v1',uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),fresh=()=>({v:'start',k:'a',ans:{a:'',e:''},flip:0,n:'',P:[],sound:true,done:false,id:uid(),rd:ROUND});
 let S=fresh(),busy=false,tt,seen='',remote=null,failed=false;
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -100,12 +102,15 @@ const wa=t=>`<a class="bt wa" target="_blank" rel="noopener" href="${esc('https:
 
 /* Sound: playback only ever happens inside Deezer's own player, laid over the cover while it plays */
 const focus=s=>$$('.side').forEach(x=>x.classList.toggle('foc',x===s));
-const quiet=s=>{s.querySelector('iframe')?.remove();s.classList.remove('live','load')};
+const quiet=s=>{for(const f of s.querySelectorAll('iframe')){clearTimeout(f.t1);clearTimeout(f.t2);f.remove()}s.classList.remove('live','load')};
 /* Safari (every iPhone and iPad browser too) only allows sound after a tap inside Deezer's own player.
    So there both cards get a ready player, and one tap on either plays it. Elsewhere the game starts the player itself. */
 const TAP=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)||/^((?!chrom|android|edg).)*safari/i.test(navigator.userAgent);
-const dzUrl=(i,auto)=>{const app=(window.CONFIG?.deezerApp||'').trim();return`https://widget.deezer.com/widget/dark/album/${i.dz}?tracklist=false${auto?'&autoplay=1':''}${app?`&app_id=${u(app)}&hideRedirectModal=true`:''}`};
-function arm(s){const i=IT[s.dataset.id];if(!i?.dz||s.querySelector('iframe'))return;const f=document.createElement('iframe');f.title=`${i.t} preview, from Deezer`;f.allow='autoplay; encrypted-media; clipboard-write';f.src=dzUrl(i);
+/* First the album's own player, then one song at a time from its track list */
+const dzUrl=(i,auto)=>{const app=(window.CONFIG?.deezerApp||'').trim(),t=i.n&&i.songs?.length?i.songs[i.n%i.songs.length]:0;return`https://widget.deezer.com/widget/dark/${t?`track/${t}`:`album/${i.dz}`}?tracklist=false${auto?'&autoplay=1':''}${app?`&app_id=${u(app)}&hideRedirectModal=true`:''}`};
+function songs(i){if(!i?.dz||i.songs)return;i.songs=[];const n='dz_'+i.dz,c=document.createElement('script');window[n]=d=>{i.songs=(d?.data||[]).filter(t=>t.preview).map(t=>+t.id).filter(Boolean);c.remove();delete window[n]};c.onerror=()=>{i.songs=null;c.remove()};c.src=`https://api.deezer.com/album/${i.dz}/tracks?limit=50&output=jsonp&callback=${n}`;document.head.append(c)}
+const player=(i,auto)=>{songs(i);const f=document.createElement('iframe');f.title=`${i.t} preview, from Deezer`;f.allow='autoplay; encrypted-media; clipboard-write';f.src=dzUrl(i,auto);return f};
+function arm(s){const i=IT[s.dataset.id];if(!i?.dz||s.querySelector('iframe'))return;const f=player(i);
   f.onload=()=>setTimeout(()=>f.isConnected&&show(s),400);s.querySelector('.box').append(f)}
 const armAll=()=>{if(TAP&&S.sound&&S.v==='play')$$('.side').forEach(arm)};
 /* Stop a side. In Safari it gets a fresh player, so it can be tapped again. */
@@ -114,19 +119,21 @@ const rest=s=>{quiet(s);if(TAP&&S.sound)arm(s)};
 function listen(s,tapped){const i=IT[s.dataset.id],box=s.querySelector('.box');if(!(i?.dz||i?.yt)||s.querySelector('iframe'))return;
   /* YouTube's player has to be at least 200px, so on small phones it opens in YouTube instead */
   if(!i.dz&&box.clientWidth<200){$$('.side').forEach(rest);if(tapped)open('https://www.youtube.com/watch?v='+i.yt,'_blank','noopener');return}
-  $$('.side').forEach(x=>x===s?quiet(x):rest(x));const f=document.createElement('iframe');
-  f.title=`${i.t} preview, from ${i.dz?'Deezer':'YouTube'}`;f.allow='autoplay; encrypted-media; clipboard-write';
-  f.src=i.dz?dzUrl(i,1):`https://www.youtube.com/embed/${i.yt}?autoplay=1&playsinline=1&rel=0`;
-  if(!i.dz)f.referrerPolicy='strict-origin-when-cross-origin',f.onload=()=>setTimeout(()=>f.isConnected&&show(s),500);
+  $$('.side').forEach(x=>x===s?quiet(x):rest(x));let f;
+  if(i.dz)f=player(i,1);else{f=document.createElement('iframe');f.title=`${i.t}, from YouTube`;f.allow='autoplay; encrypted-media';f.src=`https://www.youtube.com/embed/${i.yt}?autoplay=1&playsinline=1&rel=0`;f.referrerPolicy='strict-origin-when-cross-origin';f.onload=()=>setTimeout(()=>f.isConnected&&show(s),500)}
   box.append(f);s.classList.add('load');setTimeout(()=>f.isConnected&&show(s),3500)}
 const show=s=>{s.classList.remove('load');s.classList.add('live')};
-/* Previews last 30 seconds, then Deezer covers its player with a pop-up. Without an app ID, close the player just before that. */
+/* Deezer covers its player with a pop-up after 10 seconds, unless the page has an app ID.
+   So each album plays as a run of short clips: the next song loads at 8 seconds and takes over by 9.5. */
 let ended=null;
-addEventListener('message',e=>{if(e.origin!=='https://widget.deezer.com'||!/^(play|pause)$/.test(e.data?.action))return;const s=$$('.side').find(s=>s.querySelector('iframe')?.contentWindow===e.source);if(!s)return;
-  const f=s.querySelector('iframe');clearTimeout(f.t);if(f.from)f.ms=(f.ms||0)+Date.now()-f.from,f.from=0;if(e.data.action==='pause')return;show(s);
-  if(TAP){focus(s);for(const x of $$('.side'))if(x!==s){const g=x.querySelector('iframe');if(g&&(g.from||g.ms||!IT[x.dataset.id].dz))rest(x)}}
-  if((window.CONFIG?.deezerApp||'').trim())return;
-  f.from=Date.now();f.t=setTimeout(()=>{if(f.isConnected){ended=s.querySelector('.box');rest(s)}},Math.max(0,28500-(f.ms||0)))});
+function upNext(s,f){if(!f.isConnected||f.held||TAP)return;const i=IT[s.dataset.id];if(!i.songs?.length)return;i.n=(i.n||0)+1;f.next=player(i,1);s.querySelector('.box').append(f.next)}
+function cut(s,f){if(!f.isConnected)return;const i=IT[s.dataset.id];
+  if(f.next?.isConnected&&!f.held){f.remove();s.classList.remove('live');s.classList.add('load');setTimeout(()=>f.next.isConnected&&show(s),2500);return}
+  if(!f.next)i.n=(i.n||0)+1;ended=s.querySelector('.box');rest(s)}
+addEventListener('message',e=>{if(e.origin!=='https://widget.deezer.com'||!/^(play|pause)$/.test(e.data?.action))return;let f;const s=$$('.side').find(s=>f=[...s.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source));if(!s)return;
+  if(e.data.action==='pause'){f.held=true;f.next?.remove();f.next=null;return}f.held=false;for(const o of s.querySelectorAll('iframe'))if(o!==f&&o.next===f){clearTimeout(o.t2);o.remove()}show(s);
+  if(TAP){focus(s);for(const x of $$('.side'))if(x!==s){const g=x.querySelector('iframe');if(g&&(g.on||!IT[x.dataset.id].dz))rest(x)}}
+  if(f.on||(window.CONFIG?.deezerApp||'').trim())return;f.on=true;f.t1=setTimeout(upNext,8000,s,f);f.t2=setTimeout(cut,9500,s,f)});
 /* On a PC focus follows the cursor. After a pick nothing dims until the cursor moves to the other album or onto a cover. */
 let held=null;const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 app.addEventListener('pointerover',e=>{const s=e.pointerType==='mouse'&&!busy&&e.target.closest('.side');if(!s||(s===held&&!e.target.closest('.box')))return;held=null;focus(s)});
@@ -136,7 +143,8 @@ let hov;app.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return
 const ICON={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9.500l5 5M22 9.500l-5 5"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'};
 const sndBtn=()=>`<button class="snd" data-a="sound" aria-pressed="${S.sound}">${S.sound?ICON.on+'<span>Sound on</span>':ICON.off+'<span>Muted</span>'}</button>`;
 
-const side=(i,ch)=>`${pic(i,'bg','medium')}<div class="cd glass"><div class="box">${pic(i)}${i.dz||i.yt?`<button class="pb" data-a="listen" aria-label="Play a preview of ${esc(i.t)}">${ICON.play}</button>`:''}<div class="eq" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div></div><button class="pick" data-a="pick:${ch?1:0}"><b class="f">${esc(i.t)}</b><span>${esc(i.a)}</span><em>Pick</em></button><button class="txt" data-a="pick:${ch?2:3}" aria-label="Haven’t heard ${esc(i.t)}">Haven’t heard it</button></div>`;
+const links=i=>{const q=u(i.a.split(/,| & /)[0]+' '+i.t);return`<div class="lk">${[['spotify','Spotify',i.sp?`https://open.spotify.com/album/${i.sp}`:`https://open.spotify.com/search/${q}/albums`],['applemusic','Apple Music',i.am?`https://music.apple.com/ca/album/${i.am}`:`https://music.apple.com/ca/search?term=${q}`],['youtube','YouTube',i.yl||`https://www.youtube.com/results?search_query=${q}%20full%20album`]].map(([f,n,h])=>`<a href="${h}" target="_blank" rel="noopener" title="${n}" aria-label="${esc(i.t)} on ${n}"><img src="icons/${f}.svg" alt="" width="24" height="24"></a>`).join('')}</div>`};
+const side=(i,ch)=>`${pic(i,'bg','medium')}<div class="cd glass"><div class="box">${pic(i)}${i.dz||i.yt?`<button class="pb" data-a="listen" aria-label="Play a preview of ${esc(i.t)}">${ICON.play}</button>`:''}<div class="eq" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div></div><button class="pick" data-a="pick:${ch?1:0}"><b class="f">${esc(i.t)}</b><span>${esc(i.a)}</span><em>Pick</em></button><div class="ft">${links(i)}<button class="txt" data-a="pick:${ch?2:3}" aria-label="Haven’t heard ${esc(i.t)}">Haven’t heard it</button></div></div>`;
 /* Two paper cannons from the bottom corners, on one canvas that removes itself */
 function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;$('#cf')?.remove();const c=document.createElement('canvas');c.id='cf';document.body.append(c);
   const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),col=['#ffd21f','#ffe98a','#fff6dc','#ff9f6b','#f4b8c9'],pw=Math.min(1,W/900),n=W<600?90:170;c.width=W*d;c.height=H*d;x.scale(d,d);
@@ -148,7 +156,7 @@ function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
 const duo=()=>{const c=k=>{const r=run(k,S.ans[k]);return r.any?`<div>${pic(r.c)}<p class="sm">Your ${NM[k]} of the year<br><b class="f" style="font-size:27px">${esc(r.c.t)}</b></p></div>`:''};return`<div class="duo">${c('a')}${c('e')}</div>`};
 
 const V={
-start(){const A=[...LIST.a,...LIST.e],n=S.P.length;return`<section class="full"><div class="tiles" aria-hidden="true">${[...A,...A].slice(0,42).map(i=>pic(i,'','medium')).join('')}</div><div class="glass"><h1 tabindex="-1">Which Punjabi album is better?</h1><p>${!API&&n?`${esc(S.P[0].n)}${n>1?` and ${n-1} more`:''} played. Your turn. `:''}Two at a time. Pick the better one and it stays on for the next.</p><div class="ld" id="ld" role="progressbar" aria-label="Loading covers"><i></i></div><button class="go" data-a="begin:1" disabled>${ICON.on}Play with sound</button><button data-a="begin:0" disabled>Play on mute</button><p class="sm">You get one go. Everyone who plays can see your name and picks.</p></div></section>`},
+start(){const A=[...LIST.a,...LIST.e],n=S.P.length;return`<section class="full"><div class="tiles" aria-hidden="true">${[...A,...A].slice(0,42).map(i=>pic(i,'','medium')).join('')}</div><div class="glass"><h1 tabindex="-1">Which Punjabi album is better?</h1><p>${!API&&n?`${esc(S.P[0].n)}${n>1?` and ${n-1} more`:''} played. Your turn. `:''}Two at a time. Pick the better one and it stays on for the next.</p><div class="ld" id="ld" role="progressbar" aria-label="Loading covers"><i></i></div><button class="go" data-a="begin:1" disabled>${ICON.on}Play with sound</button><button data-a="begin:0" disabled>Play on mute</button><p class="sm">${TEST?'Test round: picks get cleared before the real game.':'You get one go.'} Everyone who plays can see your name and picks.</p></div></section>`},
 play(){const k=S.k,s=S.ans[k],r=s.length,c=r?run(k,s).c:LIST[k][0],x=LIST[k][r+1],p=S.flip?[x,c]:[c,x];
   return`<section class="play"><div class="bar"><h1 tabindex="-1">Which ${NM[k]} is better?</h1><b id="ct"></b>${sndBtn()}<div class="pg" id="pg" aria-hidden="true"></div></div><div class="two">${p.map(i=>`<div class="side" data-id="${i.id}">${side(i,i===x)}</div>`).join('')}<div class="vs" aria-hidden="true">VS</div></div></section>`},
 half(){const r=run('a',S.ans.a);return`<section class="full">${pic(r.any?r.c:LIST.e[0],'bg')}<div class="glass">${r.any?`<p><b>Your album of the year</b></p>${pic(r.c,'champ')}<h1 tabindex="-1">${esc(r.c.t)}</h1>`:'<h1 tabindex="-1">Albums done</h1>'}<button class="go pop" data-a="eps">Round 2: the EPs</button><p>${N('e')} quick picks and you’re done.</p><button class="txt" data-a="skipeps">Skip the EPs</button></div></section>`},
@@ -156,13 +164,13 @@ end(){const r=run('a',S.ans.a);return`<section class="back">${pic(r.any?r.c:LIST
 board(){const A=everyone(),a0=run('a',S.ans.a),tab=k=>{const Q=A.map(p=>run(k,p[k]||'')).filter(r=>r.any);if(!Q.length)return'';const t={};
     for(const r of Q){(t[r.c.id]??={c:0,w:0}).c++;for(const i in r.win)(t[i]??={c:0,w:0}).w+=r.win[i]}
     const O=Object.entries(t).sort((x,y)=>y[1].c-x[1].c||y[1].w-x[1].w),same=(x,y)=>x.c===y.c&&x.w===y.w,tie=O.filter(o=>same(o[1],O[0][1])).length>1,mx=Math.max(...O.map(o=>o[1].w));
-    return`<div class="card glass"><h2>${tie?`Tied for ${NM[k]} of the year`:`${k==='e'?'EP':'Album'} of the year: ${esc(IT[O[0][0]].t)}`}</h2>${O.slice(0,5).map(([id,v])=>`<div class="rk"><b class="f" style="font-size:32px">${O.findIndex(o=>same(o[1],v))+1}</b>${pic(IT[id],'th','medium')}<div><b>${esc(IT[id].t)}</b><p>${v.c?`${v.c} number one ${v.c===1?'pick':'picks'}, `:''}${v.w} ${v.w===1?'win':'wins'}</p><div class="mt"><i style="width:${v.w/mx*100}%"></i></div></div></div>`).join('')}</div>`};
+    return`<div class="card glass"><h2>${tie?`Tied for ${NM[k]} of the year`:`${k==='e'?'EP':'Album'} of the year: ${esc(IT[O[0][0]].t)}`}</h2>${tie?'':links(IT[O[0][0]])}${O.slice(0,5).map(([id,v])=>`<div class="rk"><b class="f" style="font-size:32px">${O.findIndex(o=>same(o[1],v))+1}</b>${pic(IT[id],'th','medium')}<div><b>${esc(IT[id].t)}</b><p>${v.c?`${v.c} number one ${v.c===1?'pick':'picks'}, `:''}${v.w} ${v.w===1?'win':'wins'}</p><div class="mt"><i style="width:${v.w/mx*100}%"></i></div></div></div>`).join('')}</div>`};
   const vs={};for(const p of A)for(const k of['a','e'])for(const[w,l]of run(k,p[k]||'').duel){const y=[w,l].sort().join('|');((vs[y]??={})[w]??=[]).push(p.n)}
   const F=Object.entries(vs).map(([y,o])=>({y:y.split('|'),o,m:Math.min(...y.split('|').map(i=>(o[i]||[]).length))})).filter(x=>x.m).sort((a,b)=>b.m-a.m).slice(0,5);
   return`<section class="back">${pic(a0.any?a0.c:LIST.a[0],'bg')}<div class="w"><h1 tabindex="-1">Everyone’s picks</h1><p>${A.length} ${A.length===1?'person has':'people have'} played. Your picks are locked in, ${esc(S.n)}.</p>${API&&failed?'<div class="card glass"><p>Couldn’t load everyone’s picks. Check your connection.</p><button data-a="reload">Try again</button></div>':''}
   ${tab('a')}${tab('e')}<div class="card glass"><h2>Who picked what</h2>${A.map(p=>{const a=run('a',p.a||''),e=run('e',p.e||'');return`<div class="ln">${a.any?pic(a.c,'th','medium'):'<i></i>'}${e.any?pic(e.c,'th','medium'):'<i></i>'}<div><b class="f" style="font-size:25px">${esc(p.n)}</b><br>${a.any?esc(a.c.t):'No album'}${e.any?`<br>${esc(e.c.t)}`:''}</div></div>`}).join('')}</div>
   ${F.length?`<div class="card glass"><h2>Where you split</h2>${F.map(f=>`<div class="ln">${f.y.map(i=>pic(IT[i],'th','medium')).join('')}<div>${f.y.map(i=>`<b>${esc(IT[i].t)}:</b> ${f.o[i].slice(0,6).map(esc).join(', ')}${f.o[i].length>6?` and ${f.o[i].length-6} more`:''}`).join('<br>')}</div></div>`).join('')}</div>`:''}
-  <div class="card glass"><h2>${API?'Get more people in':'Send your picks'}</h2>${wa(API?'Invite friends on WhatsApp':'Send my picks on WhatsApp')}</div>
+  ${TEST?'<div class="card glass"><h2>Test round</h2><p>These picks get cleared before the real game.</p><button data-a="again">Play again</button></div>':''}<div class="card glass"><h2>${API?'Get more people in':'Send your picks'}</h2>${wa(API?'Invite friends on WhatsApp':'Send my picks on WhatsApp')}</div>
   ${API?'':'<details><summary>A friend’s picks didn’t show up?</summary><div class="st"><label for="pl">Copy their whole message and paste it here</label><textarea id="pl" rows="3"></textarea><button data-a="paste">Add them</button></div></details>'}<p class="sm" style="text-align:center">Covers and previews come from Deezer and YouTube.</p></div></section>`}};
 function draw(top){app.innerHTML=V[S.v]();if(S.v==='play'){meter();ahead();armAll()}if(S.v==='start')load();store();if(top){scrollTo(0,0);app.querySelector('h1[tabindex]')?.focus({preventScroll:true})}}
 const view=v=>{$('#toast').hidden=true;S.v=v;draw(true)};
@@ -181,7 +189,7 @@ setInterval(()=>document.visibilityState==='visible'&&S.v==='board'&&refresh(tru
 async function lock(){if(busy)return;S.n=$('#nm').value.replace(/\s+/g,' ').trim();if(!S.n){toast('Type your name first');return $('#nm').focus()}
   if(!API){S.done=true;view('board');return party()}
   busy=true;const b=$('#lk');b.disabled=true;b.textContent='Locking in…';const a=run('a',S.ans.a),e=run('e',S.ans.e);let r;
-  try{r=await call({id:S.id,...mine(),album:a.any?a.c.t:'',ep:e.any?e.c.t:''})}catch(x){r={why:'net'}}busy=false;
+  try{r=await call({id:(TEST?'TEST-':'')+S.id,...mine(),album:(TEST?'TEST: ':'')+(a.any?a.c.t:''),ep:e.any?e.c.t:''})}catch(x){r={why:'net'}}busy=false;
   if(r.ok||r.why==='device'){remote=clean(r.picks);failed=false;S.done=S.sent=true;view('board');if(r.ok)party();else toast('You’d already played, so your first picks count.',5000);return}
   b.disabled=false;b.textContent='Lock in my picks';if(r.why==='name'){toast('That name’s taken. Add your last initial.',5000);$('#nm').focus()}else toast('Couldn’t save. Check your connection and try again.',5000)}
 
@@ -196,14 +204,15 @@ pick(d,b){if(busy)return;busy=true;clearTimeout(hov);const k=S.k,sides=$$('.side
     go.className='side';go.dataset.id=x.id;go.innerHTML=side(x,true);void go.offsetWidth;go.classList.add('in');held=mouse?st:null;focus(null);if(S.sound)start(go);meter();ahead();store()},d<'2'?380:120)},
 eps(){S.k='e';S.flip=0;view('play');if(S.sound)start($$('.side')[0])},skipeps(){view('end')},
 async share(){const t=msg();if(navigator.share){try{await navigator.share({text:t})}catch(e){}return}try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in your chat.')}catch(e){toast('Couldn’t copy. Use the WhatsApp button.')}},
-paste(){const n=take($('#pl').value);if(!n)return toast('No picks in that. Copy the whole message.');draw();toast(`${n} added`)},reload(){refresh()}};
+paste(){const n=take($('#pl').value);if(!n)return toast('No picks in that. Copy the whole message.');draw();toast(`${n} added`)},reload(){refresh()},
+again(){if(!TEST)return;S={...fresh(),sound:S.sound};remote=null;for(const i in IT)IT[i].n=0;view('start')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]')||(!busy&&e.target.closest('.box')?.querySelector('.pb'));if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');DO[a](v,b,e)});
 document.addEventListener('submit',e=>{e.preventDefault();lock()});
 document.addEventListener('input',e=>{if(e.target.id==='nm'){S.n=e.target.value.trim();store()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$$('.side').forEach(quiet);else armAll()});
 const hash=()=>{if(API||location.hash===seen||!/^#r-/.test(location.hash))return;seen=location.hash;take(seen)};
 addEventListener('hashchange',()=>{hash();draw(true)});
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.ans)S={...fresh(),...o}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.ans&&(o.rd||'test')===ROUND)S={...fresh(),...o,rd:ROUND}}catch(e){}
 hash();
 /* one go: once locked in, this browser only ever shows the results */
 /* Finished before the shared board existed: keep the picks, but ask them to lock in again so everyone sees them */
