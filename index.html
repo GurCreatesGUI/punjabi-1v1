@@ -31,7 +31,7 @@
 @font-face{font-family:InstrumentSans;src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:Gilda;src:url(fonts/gilda.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Anek;src:url(fonts/anek-gurmukhi.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;ascent-override:100%;descent-override:30%;line-gap-override:0%;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839}
-:root{color-scheme:dark;--dk:#26060f;--sun:#ffb21a;--cr:#fff1d8;--disp:Instrument,Anek,Georgia,serif;--gl:#ffffff24;--ln:#ffffff59;--sq:max(200px,min(46vw,calc((100dvh - 210px)/2 - 48px)))}
+:root{color-scheme:dark;--dk:#26060f;--sun:#ffb21a;--cr:#fff1d8;--disp:Instrument,Anek,Georgia,serif;--gl:#ffffff24;--ln:#ffffff59;--sq:max(150px,min(46vw,calc((100dvh - 252px)/2)))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--dk);color:var(--cr);font:500 16.500px/1.42 InstrumentSans,Anek,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
 h1,h2,h3,.f{font-family:var(--disp);font-weight:400;font-synthesis:none;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(42px,12.400vw,68px);line-height:.98}h2{font-size:35px}h1:focus{outline:0}p{margin:0}
@@ -122,6 +122,15 @@ summary{font-weight:800;min-height:46px;display:flex;align-items:center;cursor:p
 .play>.two>.side:first-child{padding-top:calc(8px + var(--bar,82px))}.play .vs{top:calc(50% + var(--bar,82px)/2)}
 @media(min-width:760px){.play>.bar{padding-top:calc(12px + env(safe-area-inset-top))}}
 @media(min-width:760px),(max-height:480px) and (orientation:landscape){.play>.two{grid-template-rows:none}.play>.two>.side{padding-top:calc(8px + var(--bar,82px))}}
+/* the badge sits in the gap between the two cards, clear of the covers */
+.play .vs{width:32px;height:32px;font-size:17px!important;padding-bottom:2px;box-shadow:0 2px 8px #0008}@media(min-width:760px){.play .vs{width:52px;height:52px;font-size:25px!important;padding-bottom:3px}}
+@media(max-height:480px) and (orientation:landscape){.play .vs{width:24px;height:24px;font-size:13px!important}}
+/* touch screens: both albums always look equally available, whichever one is playing */
+@media(hover:none),(max-width:759px){.two:has(.foc) .side:not(.foc)::after{opacity:0!important}.two:has(.foc) .side:not(.foc) .cd{transform:none}.foc .cd{box-shadow:0 12px 40px #0006,inset 0 1px 0 #fff6}}
+@media(max-width:759px) and (orientation:portrait){
+.two:not(.st)>.side{grid-area:1/1;padding-bottom:12px}.two:not(.st)>.side+.side{grid-area:2/1;padding-top:12px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.play .two:not(.st)>.vs{grid-area:2/1;align-self:start;justify-self:center;position:relative;left:auto;top:auto;transform:translateY(-50%);width:28px;height:28px;font-size:15px!important}
+.two:not(.st) .sg{gap:0}.two:not(.st) .sg button{width:36px}}
 </style>
 </head>
 <body>
@@ -168,7 +177,7 @@ const wa=t=>`<a class="bt wa" target="_blank" rel="noopener" href="${esc('https:
 
 /* Sound: playback only ever happens inside Deezer's own player, laid over the cover while it plays */
 /* On phones the playing album opens up with a wide video, and the other shrinks to a row */
-const TALL=matchMedia('(max-width:759px) and (orientation:portrait)'),stack=()=>TALL.matches&&S.sound&&S.v==='play';
+const TALL=matchMedia('(max-width:759px) and (orientation:portrait)'),stack=()=>!window.Preview&&TALL.matches&&S.sound&&S.v==='play';
 const grow=s=>$$('.side').forEach(x=>x.classList.toggle('big',x===s));
 const shape=()=>{const t=$('.two');if(!t)return;t.classList.toggle('st',stack());if(!$('.side.big'))grow($$('.side')[0])};
 TALL.addEventListener('change',()=>shape());
