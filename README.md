@@ -29,3 +29,7 @@ Fonts: Instrument Serif, Gloock, Gilda Display, Archivo and Anek Gurmukhi are op
 Double-click `start.cmd` (needs Node), or run `node serve.js`, then open http://localhost:5173. Opening `index.html` directly won't work, because YouTube only plays on a web address.
 
 Songs come from the `y` list in `albums.js`: YouTube video ID, then the second where the clip starts.
+
+## Search engines
+
+The page has a description, link preview tags, structured data and a plain list of the albums that search engines can read before the game loads. `sitemap.xml` can be submitted in Google Search Console. If you add albums, add them to the list in `index.html` too.
