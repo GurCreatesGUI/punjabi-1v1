@@ -7,10 +7,10 @@ Two 2026 Punjabi albums at a time. Tap the better one, the winner stays on, and 
 - One go each. Picks save to a Google Sheet through a small Apps Script (`backend/`), and everyone sees all the picks after locking in their own. With no script URL in `config.js`, picks travel inside WhatsApp links instead.
 - Plain HTML, CSS and JavaScript with no build step. Open `index.html` through any static server.
 - Albums live in `albums.js`. The list order is part of every shared link, so add new ones at the end.
-- Songs play in YouTube's own player, 30 seconds from the most replayed part, using each label's official uploads. If none of an album's videos will play, 30-second previews play in [Deezer's widget](https://widget.deezer.com) instead.
+- Songs play from Apple's official 30-second previews, streamed straight from Apple (`player.js`). Each album links to Apple Music. Apple offers previews to promote its store, so if it ever objects, set `player: 'youtube'` in `config.js` to go back to YouTube's own player.
 - Covers load from Deezer (Enigma's comes from YouTube). No cover or music files are stored here. The drawings in `art.js` are original and appear only when a cover isn't available.
 
-A personal, non-commercial project. Not affiliated with Deezer, YouTube or any artist or label.
+A personal, non-commercial project. Not affiliated with Apple, Deezer, YouTube or any artist or label.
 
 ## Testing, then going live
 
@@ -26,9 +26,9 @@ Fonts: Instrument Serif, Gloock, Gilda Display, Archivo and Anek Gurmukhi are op
 
 ## Trying it on your computer
 
-Double-click `start.cmd` (needs Node), or run `node serve.js`, then open http://localhost:5173. Opening `index.html` directly won't work, because YouTube only plays on a web address.
+Double-click `start.cmd` (needs Node), or run `node serve.js`, then open http://localhost:5173. Opening `index.html` directly won't work, because browsers block parts of it outside a web address.
 
-Songs come from the `y` list in `albums.js`: YouTube video ID, then the second where the clip starts.
+Previews are matched by song name to the album's Apple Music ID (`am`). Songs come from the `y` list in `albums.js`: YouTube video ID, then the second where the clip starts.
 
 ## Search engines
 
