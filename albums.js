@@ -39,3 +39,16 @@ window.ALBUMS = {
     { id: 'rich', am: 6838297875, yl: 'https://www.youtube.com/playlist?list=OLAK5uy_mnfxIpIk2o_qn36Q4pY30qA9KeHvqlXSk', dz: 1153574881, t: 'RICH and RUTHLESS', a: 'Baggh-E, BIG KAY & Farmaan SMG', y: [['ykMJ7J6ukXY', 23, 'Earned Not Given'], ['qgodb8IicwE', 61, 'Reign'], ['rpWxCoXD_gs', 39, 'No Broke Energy'], ['6ZI64yk2zpk', 28, 'Paid N Full'], ['i9_u7o4cYgs', 87, 'Rap Trio'], ['E5aaRgo9B-Y', 113, 'Ex-Files']] },
   ],
 };
+
+/* What each battle is called, the question it asks, and its direct link: takkar.online/<link>/ (each link has a small folder with its own share preview) */
+window.BATTLES = {
+  a: { name: 'Albums of 2026', link: 'albums-2026', ask: 'Which album stays on repeat?' },
+  e: { name: 'EPs of 2026', link: 'eps-2026', ask: 'Which EP hits harder?' },
+};
+
+/* Covers for the wall behind the start screen: classics from every era, by Deezer album ID. They aren't part of any battle. */
+window.WALL = [
+  788471761, 11083466, 160860412, 700598221, 10656018, 204729042, 274858732, 404889867, 694265561, 7371767,
+  251148252, 538018, 441003677, 686209, 140284542, 457922045, 70687092, 1158938441, 218072262, 188325302,
+  701243011, 523661672, 859007112, 485453195, 10161434, 340017027, 829681331, 502323651, 269924472, 800495831,
+];

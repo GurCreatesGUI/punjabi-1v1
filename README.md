@@ -2,13 +2,13 @@
 
 [![Takkar: which Punjabi album wins?](og.png)](https://takkar.online/)
 
-A quick game for picking the best Punjabi album of 2026. You get two albums at a time. Listen, pick the better one, and the winner stays on for the next round. *Takkar* is Punjabi for a clash.
+A quick game for picking the best Punjabi album. You get two albums at a time. Listen, pick the better one, and the winner stays on for the next round. *Takkar* is Punjabi for a clash.
 
 **[Play Takkar](https://takkar.online/)**
 
 ## How it works
 
-- **Two battles:** 16 albums and 13 EPs, played separately.
+- **Two battles so far:** [Albums of 2026](https://takkar.online/albums-2026/) (16 albums) and [EPs of 2026](https://takkar.online/eps-2026/) (13 EPs). Those links drop a friend straight into the battle.
 - **Every song has a preview:** 30 seconds each. The next one starts by itself, or you can skip through them.
 - **Change your mind:** undo a pick or start over any time before you lock in.
 - **See how everyone voted:** results open once your own picks are locked in. After that you can play again just for fun.
@@ -21,7 +21,8 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. It's hosted
 | File | What it does |
 |---|---|
 | `index.html` | The whole game: layout, styles and logic |
-| `albums.js` | The albums, EPs and their songs |
+| `albums.js` | The albums, EPs and their songs, the battle names, and the start screen's wall of classics |
+| `albums-2026/`, `eps-2026/` | Direct links into each battle, with their own share previews |
 | `player.js` | Plays the song previews |
 | `config.js` | Settings: where picks are saved, test mode, which player to use |
 | `art.js` | Original drawings, shown only if a cover can't load |
@@ -54,7 +55,7 @@ Then open http://localhost:5173. On Windows you can double-click `start.cmd` ins
 
 ## About me
 
-I'm Guri, a developer. I build Roku apps for a living and make things like this for fun. I made Takkar so my friends and I could pick our favourite Punjabi album of the year.
+I'm Guri, a developer. I build Roku apps for a living and make things like this for fun. I made Takkar so my friends and I could pick our favourite Punjabi albums.
 
 More of my projects: [github.com/GurCreatesGUI](https://github.com/GurCreatesGUI)
 
