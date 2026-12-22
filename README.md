@@ -20,3 +20,5 @@ A personal, non-commercial project. Not affiliated with Deezer, YouTube or any a
 3. Set `testing: false` and push. Every browser gets a fresh go, and the one-go rule applies.
 
 The icons in `icons/` come from [Simple Icons](https://simpleicons.org) (CC0). The logos belong to their owners.
+
+After changing `config.js` or `albums.js`, raise the `?v=` number on the script tags in `index.html`, so browsers do not use an old saved copy.
