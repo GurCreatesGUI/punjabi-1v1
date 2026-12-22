@@ -1,6 +1,7 @@
 /* Deezer album ids (dz) power the covers and 30-second previews.
    The order of each list is part of every shared link, so once people are playing
-   only add to the end, and never reorder or remove. dz: 0 means Deezer doesn't have it. */
+   only add to the end, and never reorder or remove. dz: 0 means Deezer doesn't have it;
+   then yt is the label's official YouTube upload, used for the cover and the song. */
 window.ALBUMS = {
   a: [
     { id: 'csn', dz: 1001164211, t: 'Can’t Stop Now', a: 'Gurinder Gill' },
@@ -12,7 +13,7 @@ window.ALBUMS = {
     { id: 'hazir', dz: 1101149552, t: 'Hazir', a: 'Amrinder Gill' },
     { id: 'persona', dz: 1104540002, t: 'PERSONA', a: 'Nirvair Pannu' },
     { id: 'godsfav', dz: 1023372331, t: 'God’s Favorite', a: 'Jordan Sandhu' },
-    { id: 'enigma', dz: 0, t: 'Enigma', a: 'Arjan Dhillon' },
+    { id: 'enigma', dz: 0, yt: 'tE6JdwtCZ2o', t: 'Enigma', a: 'Arjan Dhillon' },
     { id: 'misund', dz: 920222141, t: 'Misunderstood', a: 'Tegi Pannu' },
     { id: 'bermuda', dz: 981924871, t: 'Bermuda Triangle', a: 'Cheema Y & Gur Sidhu' },
     { id: 'bw', dz: 1061763602, t: 'BLACK AND WHITE', a: 'Wazir Patar' },

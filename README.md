@@ -8,6 +8,7 @@ Two 2026 Punjabi albums at a time. Tap the better one, the winner stays on, and 
 - Plain HTML, CSS and JavaScript with no build step. Open `index.html` through any static server.
 - Run it locally with `npx live-server`, which reloads as files change.
 - Albums live in `albums.js`. The list order is part of every shared link, so add new ones at the end.
+- Enigma isn't on Deezer, so its cover and song come from the label's official YouTube upload (`yt` in `albums.js`).
 - Covers load from Deezer, and 30-second previews play in [Deezer's widget](https://widget.deezer.com). No cover files are stored here. The drawings in `art.js` are original and appear only when a cover isn't available. To use your own file, save it under `covers/` and add `img: 'covers/name.jpg'` to that album.
 
-A personal, non-commercial project. Not affiliated with Deezer or any artist or label.
+A personal, non-commercial project. Not affiliated with Deezer, YouTube or any artist or label.
