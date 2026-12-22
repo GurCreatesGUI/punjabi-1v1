@@ -22,3 +22,9 @@ A personal, non-commercial project. Not affiliated with Deezer, YouTube or any a
 The icons in `icons/` come from [Simple Icons](https://simpleicons.org) (CC0). The logos belong to their owners.
 
 After changing `config.js` or `albums.js`, raise the `?v=` number on the script tags in `index.html`, so browsers do not use an old saved copy.
+
+## Trying it on your computer
+
+Double-click `start.cmd` (needs Node), or run `node serve.js`, then open http://localhost:5173. Opening `index.html` directly won't work, because YouTube only plays on a web address.
+
+Songs come from the `y` list in `albums.js`: YouTube video ID, then the second where the clip starts.
