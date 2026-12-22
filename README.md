@@ -23,6 +23,8 @@ The icons in `icons/` come from [Simple Icons](https://simpleicons.org) (CC0). T
 
 After changing `config.js` or `albums.js`, raise the `?v=` number on the script tags in `index.html`, so browsers do not use an old saved copy.
 
+Fonts: Instrument Serif and Archivo are open source and published here. Bethany Elingston, Preparatori and Amarieta are demos the makers offer for personal use, so they stay in `fonts/local/` on your computer (ignored by git) until you have a web licence.
+
 ## Trying it on your computer
 
 Double-click `start.cmd` (needs Node), or run `node serve.js`, then open http://localhost:5173. Opening `index.html` directly won't work, because YouTube only plays on a web address.
