@@ -1,35 +1,67 @@
 # Takkar (ਟੱਕਰ)
 
-Two 2026 Punjabi albums at a time. Tap the better one, the winner stays on, and your album of the year is whoever's left. Then the EPs.
+[![Takkar: which Punjabi album wins?](og.png)](https://gurcreatesgui.github.io/punjabi-1v1/)
 
-**Play:** https://gurcreatesgui.github.io/punjabi-1v1/
+A quick game for picking the best Punjabi album of 2026. You get two albums at a time. Listen, pick the better one, and the winner stays on for the next round. *Takkar* is Punjabi for a clash.
 
-- One go each. Picks save to a Google Sheet through a small Apps Script (`backend/`), and everyone sees all the picks after locking in their own. With no script URL in `config.js`, picks travel inside WhatsApp links instead.
-- Plain HTML, CSS and JavaScript with no build step. Open `index.html` through any static server.
-- Albums live in `albums.js`. The list order is part of every shared link, so add new ones at the end.
-- Songs play from Apple's official 30-second previews, streamed straight from Apple (`player.js`). Each album links to Apple Music. Apple offers previews to promote its store, so if it ever objects, set `player: 'youtube'` in `config.js` to go back to YouTube's own player.
-- Covers load from Deezer (Enigma's comes from YouTube). No cover or music files are stored here. The drawings in `art.js` are original and appear only when a cover isn't available.
+**[Play Takkar](https://gurcreatesgui.github.io/punjabi-1v1/)**
 
-A personal, non-commercial project. Not affiliated with Apple, Deezer, YouTube or any artist or label.
+## How it works
 
-## Testing, then going live
+- **Two battles:** 16 albums and 13 EPs, played separately.
+- **Every song has a preview:** 30 seconds each. The next one starts by itself, or you can skip through them.
+- **Change your mind:** undo a pick or start over any time before you lock in.
+- **See how everyone voted:** results open once your own picks are locked in. After that you can play again just for fun.
+- **Works on phones and computers,** with nothing to install.
 
-1. While `testing: true` in `config.js`, every saved row shows **TEST** in the Album and Device columns.
-2. When testing is done, delete all the TEST rows in the Sheet.
-3. Set `testing: false` and push. Every browser gets a fresh go, and the one-go rule applies.
+## Under the hood
 
-The icons in `icons/` come from [Simple Icons](https://simpleicons.org) (CC0). The logos belong to their owners.
+Plain HTML, CSS and JavaScript, with no framework and no build step. It's hosted on GitHub Pages, and picks are saved to a Google Sheet through a small Apps Script.
 
-After changing `config.js` or `albums.js`, raise the `?v=` number on the script tags in `index.html`, so browsers do not use an old saved copy.
+| File | What it does |
+|---|---|
+| `index.html` | The whole game: layout, styles and logic |
+| `albums.js` | The albums, EPs and their songs |
+| `player.js` | Plays the song previews |
+| `config.js` | Settings: where picks are saved, test mode, which player to use |
+| `art.js` | Original drawings, shown only if a cover can't load |
+| `backend/` | The Google Apps Script and how to set it up |
 
-Fonts: Gilda Display (logo), Instrument Serif, Instrument Sans and Anek Gurmukhi (Punjabi text) are open source and published here.
+## Run it on your computer
 
-## Trying it on your computer
+You need [Node](https://nodejs.org).
 
-Double-click `start.cmd` (needs Node), or run `node serve.js`, then open http://localhost:5173. Opening `index.html` directly won't work, because browsers block parts of it outside a web address.
+```
+git clone https://github.com/GurCreatesGUI/punjabi-1v1.git
+cd punjabi-1v1
+node serve.js
+```
 
-Previews are matched by song name to the album's Apple Music ID (`am`). Songs come from the `y` list in `albums.js`: YouTube video ID, then the second where the clip starts.
+Then open http://localhost:5173. On Windows you can double-click `start.cmd` instead. Opening `index.html` directly won't work, because browsers block parts of it outside a web address.
 
-## Search engines
+<details>
+<summary><b>Notes for changing things</b></summary>
 
-The page has a description, link preview tags, structured data and a plain list of the albums that search engines can read before the game loads. `sitemap.xml` can be submitted in Google Search Console. If you add albums, add them to the list in `index.html` too.
+- **Adding albums:** add them to the end of the list in `albums.js`. Saved picks and shared links depend on the order, so never reorder or remove any. Add them to the plain list in `index.html` too, which is what search engines read.
+- **Songs:** each entry in `y` is a YouTube video ID, the second its clip starts, and the song's name. Previews are matched by that name to the album's Apple Music ID (`am`).
+- **After changing a `.js` file:** raise its `?v=` number in `index.html`, so browsers don't use an old saved copy.
+- **Pause between songs:** `GAP` at the top of `player.js`, in milliseconds.
+- **Going back to YouTube:** Apple offers its previews to promote its store. If it ever objects, set `player: 'youtube'` in `config.js`.
+- **No script URL:** with `api` empty in `config.js`, picks travel inside WhatsApp links instead.
+- **Ending the test round:** while `testing: true` is set, saved rows are marked **TEST**. Delete those rows from the Sheet, set `testing: false` and push. Everyone gets a fresh go, and the one-go rule applies.
+
+</details>
+
+## About me
+
+I'm Guri, a developer. I build Roku apps for a living and make things like this for fun. I made Takkar so my friends and I could pick our favourite Punjabi album of the year.
+
+More of my projects: [github.com/GurCreatesGUI](https://github.com/GurCreatesGUI)
+
+## Credits
+
+- Song previews stream from Apple Music and covers load from Deezer (Enigma's comes from YouTube). No music or cover files are stored here.
+- Fonts: Gilda Display, Instrument Serif, Instrument Sans and Anek Gurmukhi, all under the [SIL Open Font License](fonts/OFL.txt).
+- Icons: [Simple Icons](https://simpleicons.org) (CC0). The logos belong to their owners.
+
+This is a personal, non-commercial project. It isn't affiliated with Apple, Deezer, YouTube, Spotify or any artist or label.
