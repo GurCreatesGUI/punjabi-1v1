@@ -1,4 +1,4 @@
-/* Punjabi albums 1v1: one row per person, saved to this Google Sheet.
+/* Takkar: one row per person, saved to this Google Sheet.
    Albums and EPs can come in separately: the second one is added to the same row.
    Setup steps are in backend/README.md. To let someone play again, delete their row. */
 const HEAD = ['Time', 'Name', 'Album of the year', 'EP of the year', 'Album picks', 'EP picks', 'Device'];

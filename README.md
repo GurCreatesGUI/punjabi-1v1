@@ -1,4 +1,4 @@
-# Punjabi albums 1v1
+# Takkar (ਟੱਕਰ)
 
 Two 2026 Punjabi albums at a time. Tap the better one, the winner stays on, and your album of the year is whoever's left. Then the EPs.
 
