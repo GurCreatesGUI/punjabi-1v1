@@ -9,6 +9,8 @@ A quick game for settling which Punjabi music is best. You get two albums at a t
 ## How it works
 
 - **Two battles so far:** [Albums of 2026](https://takkar.online/albums-2026/) (26 albums) and [EPs of 2026](https://takkar.online/eps-2026/) (26 EPs). Those links drop a friend straight into the battle.
+- **Everyone gets a different order,** so no album has the edge of always going first.
+- **Like, dislike or super like** anything along the way. You get three super likes in each battle, and the results show what's most loved and what split the room.
 - **Every song has a preview:** 30 seconds each. The next one starts by itself, or you can skip through them.
 - **Change your mind:** undo a pick or start over any time before you lock in.
 - **See how everyone voted:** results open once your own picks are locked in. After that you can play again just for fun.
@@ -51,7 +53,8 @@ Then open http://localhost:5173. On Windows you can double-click `start.cmd` ins
 - **Pause between songs:** `GAP` at the top of `player.js`, in milliseconds.
 - **Going back to YouTube:** Apple offers its previews to promote its store. If it ever objects, set `player: 'youtube'` in `config.js`.
 - **No script URL:** with `api` empty in `config.js`, picks travel inside WhatsApp links instead.
-- **Ending the test round:** while `testing: true` is set, saved rows are marked **TEST**. Delete those rows from the Sheet, set `testing: false` and push. Everyone gets a fresh go, and the one-go rule applies.
+- **What gets saved:** each player's picks, their own shuffled order and their reactions, as up to 60 digits per battle. `pack` and `open4` in `index.html` write and read them. That leaves room for 32 releases in a battle.
+- **Testing:** set `testing: true` in `config.js` to mark new rows **TEST** and let people play again. Everyone gets a fresh go when it changes.
 
 </details>
 
