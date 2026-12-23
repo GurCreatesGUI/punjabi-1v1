@@ -1,8 +1,8 @@
 # Takkar (ਟੱਕਰ)
 
-[![Takkar: which Punjabi album wins?](og.png)](https://takkar.online/)
+[![Takkar: which one's better?](og.png)](https://takkar.online/)
 
-A quick game for picking the best Punjabi album. You get two albums at a time. Listen, pick the better one, and the winner stays on for the next round. *Takkar* is Punjabi for a clash.
+A quick game for settling which Punjabi music is best. You get two albums at a time. Listen, pick the better one, and the winner stays on for the next round. *Takkar* is Punjabi for a clash.
 
 **[Play Takkar](https://takkar.online/)**
 
