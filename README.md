@@ -26,6 +26,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. It's hosted
 | `player.js` | Plays the song previews |
 | `config.js` | Settings: where picks are saved, test mode, which player to use |
 | `art.js` | Original drawings, shown only if a cover can't load |
+| `sync.js` | Run after changing `albums.js`, to update everything that depends on it |
 | `backend/` | The Google Apps Script and how to set it up |
 
 ## Run it on your computer
@@ -43,9 +44,10 @@ Then open http://localhost:5173. On Windows you can double-click `start.cmd` ins
 <details>
 <summary><b>Notes for changing things</b></summary>
 
-- **Adding albums:** add them to the end of the list in `albums.js`. Saved picks and shared links depend on the order, so never reorder or remove any. Add them to the plain list in `index.html` too, which is what search engines read.
+- **Adding albums:** add them to the end of the list in `albums.js`, then run `node sync.js`. It updates the counts, the direct-link pages and the list search engines read, and raises `?v=` so browsers fetch the new files.
+- **Taking albums out or reordering:** saved picks depend on the order, so only do this while testing, and raise `list` in `config.js`.
 - **Songs:** each entry in `y` is a YouTube video ID, the second its clip starts, and the song's name. Previews are matched by that name to the album's Apple Music ID (`am`).
-- **After changing a `.js` file:** raise its `?v=` number in `index.html`, so browsers don't use an old saved copy.
+- **After changing any other `.js` file:** raise its `?v=` number in `index.html`, or run `node sync.js`.
 - **Pause between songs:** `GAP` at the top of `player.js`, in milliseconds.
 - **Going back to YouTube:** Apple offers its previews to promote its store. If it ever objects, set `player: 'youtube'` in `config.js`.
 - **No script URL:** with `api` empty in `config.js`, picks travel inside WhatsApp links instead.
