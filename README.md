@@ -10,7 +10,7 @@ A quick game for settling which Punjabi music is best. You get two albums at a t
 
 - **Two battles so far:** [Albums of 2026](https://takkar.online/albums-2026/) (26 albums) and [EPs of 2026](https://takkar.online/eps-2026/) (26 EPs). Those links drop a friend straight into the battle.
 - **Everyone gets a different order,** so no album has the edge of always going first.
-- **Like, dislike or super like** anything along the way. You get three super likes in each battle, and the results show what's most loved and what split the room.
+- **Like, dislike or super like** anything along the way. You get three super likes in each battle, and each reaction gets its own column in the results. Number one picks count most in the ranking, and reactions decide the rest.
 - **Every song has a preview:** 30 seconds each. The next one starts by itself, or you can skip through them.
 - **Change your mind:** undo a pick or start over any time before you lock in.
 - **See how everyone voted:** results open once your own picks are locked in. After that you can play again just for fun.
