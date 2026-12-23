@@ -40,10 +40,10 @@ window.ALBUMS = {
   ],
 };
 
-/* What each battle is called, the question it asks, and its direct link: takkar.online/<link>/ (each link has a small folder with its own share preview) */
+/* What each battle is called, the title and year shown while playing, the question it asks, and its direct link: takkar.online/<link>/ (each link has a small folder with its own share preview) */
 window.BATTLES = {
-  a: { name: 'Albums of 2026', link: 'albums-2026', ask: 'Which album stays on repeat?' },
-  e: { name: 'EPs of 2026', link: 'eps-2026', ask: 'Which EP hits harder?' },
+  a: { name: 'Albums of 2026', title: 'Album of the year', year: 2026, link: 'albums-2026', ask: 'Which album stays on repeat?' },
+  e: { name: 'EPs of 2026', title: 'EP of the year', year: 2026, link: 'eps-2026', ask: 'Which EP hits harder?' },
 };
 
 /* Covers for the wall behind the start screen: classics from every era, by Deezer album ID. They aren't part of any battle. */
