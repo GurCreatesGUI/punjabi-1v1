@@ -17,6 +17,13 @@ const ask = async L => {
     const i = t.wrapperType === 'track' && t.previewUrl && L.find(i => i.am === t.collectionId);
     if (i) url[i.id + '/' + name(t.trackName)] = t.previewUrl;
   }
+  /* Apple sometimes re-releases an album under a new ID. Then look for it by name. */
+  if (R) await Promise.all(L.filter(i => !i.y.some(e => url[e[0]])).map(async i => {
+    try {
+      const S = (await (await fetch('https://itunes.apple.com/search?country=ca&entity=song&limit=50&term=' + encodeURIComponent(i.t + ' ' + i.a.split(/,| & /)[0]))).json()).results;
+      for (const t of S) if (t.previewUrl && name(t.collectionName.replace(/ - (EP|Single)$/, '')) === name(i.t)) url[i.id + '/' + name(t.trackName)] ??= t.previewUrl;
+    } catch (e) {}
+  }));
   for (const i of L) for (const e of i.y) { const [a, b] = e[0].split('/'); if (!url[e[0]] && ALT[b]) url[e[0]] = url[a + '/' + ALT[b]] }
   if (!R) for (const i of L) delete wait[i.id];
 };

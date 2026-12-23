@@ -8,7 +8,7 @@ A quick game for settling which Punjabi music is best. You get two albums at a t
 
 ## How it works
 
-- **Two battles so far:** [Albums of 2026](https://takkar.online/albums-2026/) (27 albums) and [EPs of 2026](https://takkar.online/eps-2026/) (13 EPs). Those links drop a friend straight into the battle.
+- **Two battles so far:** [Albums of 2026](https://takkar.online/albums-2026/) (28 albums) and [EPs of 2026](https://takkar.online/eps-2026/) (29 EPs). Those links drop a friend straight into the battle.
 - **Every song has a preview:** 30 seconds each. The next one starts by itself, or you can skip through them.
 - **Change your mind:** undo a pick or start over any time before you lock in.
 - **See how everyone voted:** results open once your own picks are locked in. After that you can play again just for fun.
