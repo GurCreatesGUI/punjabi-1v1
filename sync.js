@@ -6,7 +6,7 @@ const edit = (f, F) => fs.writeFileSync(f, F(fs.readFileSync(f, 'utf8')));
 const sub = (s, re, to) => { if (!re.test(s)) throw Error('not found: ' + re); re.lastIndex = 0; return s.replace(re, to) };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const li = L => L.map(i => `<li>${esc(i.t)} by ${esc(i.a)}</li>`).join('');
-edit('index.html', s => {
+edit('vote.html', s => {
   s = sub(s, /\d+ albums and \d+ EPs/g, `${A} albums and ${E} EPs`);
   s = sub(s, /(ld\+json">)([\s\S]*?)(<\/script>)/, (_, x, j, z) => {
     j = JSON.parse(j); const l = j['@graph'].find(g => g.itemListElement);
